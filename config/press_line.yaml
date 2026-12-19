@@ -1,0 +1,48 @@
+# 시연 공정: 프레스 라인 (언코일러 → 레벨러 → 피더 → 기계식 프레스, 금형)
+# 실데이터: KAMP 프레스기 AI 데이터셋 (Press-01, 품목 ED5260, 2020.05.04.~2020.05.29.)
+# 기준 A: 데이터셋 설명 시트의 판정 범위 (계산 기록용, 화면에는 보이지 않음)
+# 기준 B: 학습용 가정 공차 = 기준 구간 평균 ± 3σ (data-strategy.md 3.3절)
+#   2026.12.16. 개정: 전체 기간 σ → 기준 구간(2020.05.14.~2020.05.29., 42 554타) σ로 다시 정함.
+#   값을 고정하고 다시 계산하지 않는다. 이전 값(전체 기간 기준)은 spec_B_v1에 남긴다.
+# baseline: 공차를 정한 기준 구간
+
+baseline: [2020-05-14, 2020-05-29]
+
+process:
+  id: PL-01
+  name: 프레스 라인
+  product: ED5260
+
+characteristics:
+  - id: CH-PT
+    column: press_time_ms
+    name: 가압 시간
+    unit: ms
+    kind: process_parameter
+    spec_A: [50, 2000]
+    spec_B: [548.1, 551.9]
+    spec_B_v1: [543.9, 556.3]
+  - id: CH-P1
+    column: pressure_1
+    name: 압력 1
+    unit: ""
+    kind: process_parameter
+    spec_A: [200, 350]
+    spec_B: [274.0, 275.9]
+    spec_B_v1: [272.0, 278.2]
+  - id: CH-P2
+    column: pressure_2
+    name: 압력 2
+    unit: ""
+    kind: process_parameter
+    spec_A: [200, 350]
+    spec_B: [264.9, 270.9]
+    spec_B_v1: [260.9, 278.6]
+  - id: CH-P5
+    column: pressure_5
+    name: 압력 합계
+    unit: ""
+    kind: process_parameter
+    spec_A: [400, 700]
+    spec_B: [539.9, 545.9]
+    spec_B_v1: [535.2, 554.5]

@@ -1,0 +1,46 @@
+#!/bin/sh
+# 데이터·규격 원문 커밋 차단 (2026.12.19. 결정: 저장소에 데이터를 올리지 않는다)
+# 설치: git config core.hooksPath .githooks   (저장소를 새로 받을 때마다 한 번)
+# 막는 것
+#   - resources/ (규격 원문)
+#   - data/ 아래 모든 파일 (data/processed/README.md 데이터 사전만 허용)
+#   - 데이터 형식 파일: csv, tsv, xlsx, xls, arff, parquet, feather, pkl, npy, npz, h5, sqlite, db, aasx
+#   - PDF, 참고 이미지(webp), 시안용 실측 추출값 docs/mockups/spc/data.js
+#   - 5 MB를 넘는 파일
+
+status=0
+max=5242880
+
+git diff --cached --name-only --diff-filter=ACMR -z | tr '\0' '\n' > "${TMPDIR:-/tmp}/stack-precommit.$$"
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  reason=""
+  case "$f" in
+    data/processed/README.md) ;;
+    resources/*) reason="규격 원문" ;;
+    data/*) reason="데이터 폴더" ;;
+    docs/mockups/spc/data.js) reason="실측 추출값" ;;
+  esac
+  if [ -z "$reason" ]; then
+    lower=$(printf '%s' "$f" | tr 'A-Z' 'a-z')
+    case "$lower" in
+      *.csv|*.tsv|*.xlsx|*.xls|*.arff|*.parquet|*.feather|*.pkl|*.npy|*.npz|*.h5|*.sqlite|*.db|*.aasx) reason="데이터 형식" ;;
+      *.pdf) reason="PDF" ;;
+      *.webp) reason="참고 이미지" ;;
+    esac
+  fi
+  if [ -z "$reason" ]; then
+    size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+    [ "$size" -gt "$max" ] && reason="5 MB 초과"
+  fi
+  if [ -n "$reason" ]; then
+    echo "커밋 차단 ($reason): $f" >&2
+    status=1
+  fi
+done < "${TMPDIR:-/tmp}/stack-precommit.$$"
+rm -f "${TMPDIR:-/tmp}/stack-precommit.$$"
+
+if [ $status -ne 0 ]; then
+  echo "데이터는 저장소에 올리지 않는다. 'git restore --staged <파일>'로 빼고 다시 커밋한다." >&2
+fi
+exit $status

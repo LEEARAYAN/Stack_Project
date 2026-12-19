@@ -1,0 +1,38 @@
+# 기본 프로파일 (산업 중립)
+# 근거: AIAG-VDA SPC 매뉴얼 1판(2026) 표 8-1·9-3, AX-PBL 분석 기준서 v0.2.8, MIL-STD-1629A
+
+profile: general
+period_hours: 8760          # 1년 = 365일 × 24시간
+
+# 용어 기준: IEC 60050-192 / IEC 61703 / ISO 22400-2 (2026.12.16. 결정)
+terminology:
+  MTTR: "mean time to restoration (IEC 60050-192-07-23): 고장 시점부터 복구까지"
+  MACMT: "mean active corrective maintenance time (IEC 60050-192-07-22): 실제 고장 정비 시간 (MIL-HDBK-470A의 Mct)"
+  MAD: "mean administrative delay (IEC 60050-192-07-26)"
+  MLD: "mean logistic delay (IEC 60050-192-07-27)"
+  MDT: "mean down time (IEC 60050-192-08-10): 고장·예방 정비를 포함한 정지 시간 평균"
+
+# P-FMEA AP → SPC 특성 등급 (fmea-criteria.md 6.1)
+characteristic_class:
+  critical_min_severity: 9
+
+# 공정 능력 목표값 (매뉴얼 표 8-1, 9-3) [Pm/Pmk, 예비 Pp/Ppk, 양산 Pp·Cp/Ppk·Cpk]
+capability_targets:
+  Critical: {machine: [2.33, 2.00], preliminary: [2.00, 1.67], production: [1.67, 1.67]}
+  Major:    {machine: [2.00, 1.67], preliminary: [1.67, 1.33], production: [1.33, 1.33]}
+  Minor:    {machine: [1.67, 1.33], preliminary: [1.33, 1.00], production: [1.00, 1.00]}
+  Others:   {machine: [1.00, 1.00], preliminary: [1.33, 1.00], production: [1.00, 1.00]}
+
+min_sample:
+  machine: 50
+  preliminary: 125
+
+# FMECA 고장 영향 확률 β (MIL-STD-1629A Task 102)
+fmeca_beta:
+  actual_loss: 1.0
+  probable_loss: 0.5        # 0.10 초과 1.00 미만 구간의 대표값
+  possible_loss: 0.05       # 0 초과 0.10 이하 구간의 대표값
+  no_effect: 0.0
+
+# OCAP 반복 횟수 기준 (fmea-criteria.md 6.3)
+ocap_repeat_to_rca: 3

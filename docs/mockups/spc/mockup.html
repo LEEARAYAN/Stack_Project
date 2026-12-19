@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>SPC · 공정 능력 시안</title>
+<style>
+:root{--bg:#ECEFF2;--work:#D7DCE1;--rib:#E3E7EB;--chip:#CFD4DA;--tx:#16181C;--sub:#454B54;--mid:#9AA0A8;--sel:#323439;--line:rgba(0,0,0,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI","Malgun Gothic",sans-serif;font-size:14px;font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:76px 1fr;grid-template-rows:56px 1fr;height:1080px}
+.top{grid-column:1/3;background:var(--rib);display:flex;align-items:center;padding:0 20px;gap:16px;border-bottom:1px solid var(--line)}
+.top .t{font-size:18px;font-weight:600}
+.top .sp{flex:1}
+.top .per{color:var(--sub)}
+.seg{display:flex;background:var(--chip);border-radius:16px;padding:2px}
+.seg span{padding:5px 16px;border-radius:14px;color:var(--sub)}
+.seg span.on{background:var(--tx);color:var(--bg)}
+.nav{background:var(--rib);margin:12px 0;border-radius:0 14px 14px 0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ib{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.ib.on{background:var(--chip);color:var(--tx)}
+.ib svg,.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav .gap{flex:1}
+.ic{width:32px;height:32px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:var(--sub);border:1px solid var(--line)}
+.ic svg{width:18px;height:18px}
+.tic{width:26px;height:26px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--sub)}
+.tic svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.main{padding:16px 20px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.chips{display:flex;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:16px;padding:6px 16px;color:var(--sub)}
+.chips span.on{border:2px solid var(--sel);color:var(--tx);font-weight:600;padding:5px 15px}
+.chips small{margin-left:8px;color:var(--sub);font-size:12px}
+.kpis{display:grid;gap:12px}
+.kpi{background:var(--rib);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.kpi .l{color:var(--sub);font-size:13px}
+.kpi .v{font-size:30px;font-weight:600;line-height:1.1}
+.kpi .s{color:var(--sub);font-size:12.5px}
+.card{background:var(--rib);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.card h3{font-size:14px;font-weight:600;margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.card h3 small{font-weight:400;color:var(--sub);font-size:12.5px}
+.card svg{display:block;width:100%;flex:1;min-height:0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:400}
+td.n,th.n{text-align:right}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;background:var(--chip);font-size:12px}
+.tag.d{background:var(--sub);color:var(--bg)}
+.row{display:grid;gap:14px;min-height:0}
+.lbl{position:absolute;top:10px;left:14px;background:var(--tx);color:var(--bg);border-radius:6px;padding:2px 10px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><span class="t">SPC · 공정 능력</span><span class="per">프레스 라인 · 기계식 프레스 · ED5260 · 2020.05.04.~2020.05.29.</span><span class="sp"></span>
+    <div class="seg"><span>A</span><span class="on">B</span></div><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span></div>
+  <div class="nav">
+    <div class="ib"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="5" height="6" rx="1.5"/><rect x="16" y="9" width="5" height="6" rx="1.5"/><path d="M8 12h8M13 9.5l2.5 2.5-2.5 2.5"/></svg></div>
+    <div class="ib"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><path d="M4 19h16"/></svg></div>
+    <div class="ib"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg></div>
+    <div class="ib"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg></div>
+    <div class="ib"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5v6l2-1.5 2 1.5v-6"/></svg></div>
+    <div class="ib on"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M4 15l4-5 4 3 4-6 4 4"/><path d="M3 6h18" stroke-dasharray="2 2.5"/></svg></div>
+    <div class="ib"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/></svg></div>
+    <div class="gap"></div>
+    <div class="ib"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5"/><rect x="4" y="16.5" width="16" height="4" rx="1.5"/></svg></div>
+  </div>  <div class="main" id="main"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const C={tx:'#16181C',sub:'#454B54',mid:'#9AA0A8',chip:'#CFD4DA',work:'#D7DCE1',rib:'#E3E7EB'};
+const V=(location.hash||'#A').slice(1);
+const KEY='CH-P2', D=DATA[KEY];
+const f=(v,d=2)=>Number(v).toFixed(d);
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+function txt(p,x,y,s,o={}){const e=el('text',Object.assign({x,y,fill:C.sub,'font-size':12,'font-family':'Segoe UI, Malgun Gothic'},o),p);e.textContent=s;return e}
+function frame(svg){const r=svg.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);return [r.width,r.height]}
+
+function lineChart(svg,vals,o){
+  const [W,H]=frame(svg);const L=o.left||54,R=o.right||44,T=8,B=o.xlab?22:8;
+  let lo=Math.min(...vals,o.lcl??Infinity),hi=Math.max(...vals,o.ucl??-Infinity);
+  if(o.clipLo!=null){lo=Math.max(lo,o.clipLo);hi=Math.min(hi,o.clipHi)}
+  const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  const X=i=>L+(W-L-R)*i/(vals.length-1),Y=v=>T+(H-T-B)*(1-(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo));
+  if(o.dates){let prev=null;o.dates.forEach((d,i)=>{if(d!==prev){el('line',{x1:X(i),x2:X(i),y1:T,y2:H-B,stroke:C.chip,'stroke-width':1},svg);if(o.xlab)txt(svg,X(i)+3,H-6,d.replace('-','.')+'.',{'font-size':11});prev=d}})}
+  const hl=(v,dash,w,col,lab)=>{if(v==null)return;el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:col,'stroke-width':w,'stroke-dasharray':dash},svg);txt(svg,W-R+4,Y(v)+4,lab,{'font-size':11,fill:col})};
+  hl(o.ucl,'8 4',1,C.sub,'UCL');hl(o.lcl,'8 4',1,C.sub,'LCL');hl(o.cl,'',1,C.sub,'CL');
+  if(o.specB){hl(o.specB[0],'3 3',1.5,C.mid,'B');hl(o.specB[1],'3 3',1.5,C.mid,'B')}
+  el('polyline',{points:vals.map((v,i)=>X(i)+','+Y(v)).join(' '),fill:'none',stroke:o.marks&&o.marks.length>50?C.sub:C.tx,'stroke-width':o.w||1},svg);
+  (o.marks||[]).forEach(i=>el('rect',{x:X(i)-2.5,y:Y(vals[i])-2.5,width:5,height:5,rx:1,fill:C.tx},svg));
+  if(o.marks&&o.marks.length){const seen=new Set();o.marks.forEach(i=>{const k=Math.round(X(i)/6);if(!seen.has(k)){seen.add(k);el('rect',{x:X(i)-2,y:T,width:4,height:4,rx:1,fill:C.sub},svg)}})}
+  [lo+pad,hi-pad].forEach(v=>txt(svg,4,Y(v)+4,f(v,1),{'font-size':11}));
+}
+function hist(svg,D,mode){
+  const [W,H]=frame(svg);const L=10,R=10,T=26,B=22,n=D.hist.length,mx=Math.max(...D.hist);
+  const X=v=>L+(W-L-R)*(v-D.hlo)/(D.hhi-D.hlo);const bw=(W-L-R)/n;
+  D.hist.forEach((c,i)=>{const h=(H-T-B)*c/mx;el('rect',{x:L+i*bw+1,y:H-B-h,width:bw-2,height:h,rx:1.5,fill:C.mid},svg)});
+  const v=(x,lab,dash,w,col)=>{el('line',{x1:X(x),x2:X(x),y1:T-6,y2:H-B,stroke:col,'stroke-width':w,'stroke-dasharray':dash},svg);txt(svg,X(x)-12,T-10,lab,{'font-size':11,fill:col})};
+  v(D.lslB,'LSL B','3 3',1.5,C.sub);v(D.uslB,'USL B','3 3',1.5,C.sub);
+  txt(svg,L,H-5,'기준 A '+D.lslA+'~'+D.uslA+' (표시 범위 밖)',{'font-size':11});
+}
+function bars(svg,items,o){
+  const [W,H]=frame(svg);const L=34,R=8,T=10,B=22,n=items.length,mx=o.max;
+  const bw=(W-L-R)/n,Y=v=>T+(H-T-B)*(1-Math.min(v,mx)/mx);
+  items.forEach(([d,v],i)=>{el('rect',{x:L+i*bw+2,y:Y(v),width:bw-4,height:H-B-Y(v),rx:2,fill:v>=o.target?C.sub:C.mid},svg);if(i%2==0)txt(svg,L+i*bw+1,H-6,d.replace('-','.'),{'font-size':10.5})});
+  el('line',{x1:L,x2:W-R,y1:Y(o.target),y2:Y(o.target),stroke:C.tx,'stroke-width':1.5,'stroke-dasharray':'6 3'},svg);
+  txt(svg,4,Y(o.target)+4,f(o.target),{'font-size':11,fill:C.tx});txt(svg,4,Y(mx)+8,f(mx,1),{'font-size':11});
+}
+const viol1=D.viol.filter(v=>v[1]===1).map(v=>v[0]);
+const rules=D.rules;const nv=Object.values(rules).reduce((a,b)=>a+b,0);
+const chipsHTML=`<div class="chips">${['CH-PT','CH-P1','CH-P2','CH-P5'].map(k=>`<span class="${k==KEY?'on':''}">${DATA[k].name}<small>${DATA[k].cls}</small></span>`).join('')}</div>`;
+const kpi=(l,v,s)=>`<div class="kpi"><span class="l">${l}</span><span class="v">${v}</span><span class="s">${s}</span></div>`;
+const violTable=`<table><tr><th>규칙</th><th class="n">위반</th><th>OCAP 진입 단계</th><th></th></tr>
+${[[1,'관리 한계 이탈','1단계 재측정'],[2,'3점 중 2점 2σ 이탈','1단계 재측정'],[3,'5점 중 4점 1σ 이탈','1단계 재측정'],[4,'9점 연속 한쪽 치우침','1단계 재측정'],[5,'15점 연속 1σ 안 몰림','즉시 원인 조사']].map(([r,d,o])=>`<tr><td><span class="tag ${rules[r]?'d':''}">R${r}</span> ${d}</td><td class="n">${rules[r]||0}</td><td>${o}</td><td><span class="tic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></td></tr>`).join('')}
+<tr><td>R 관리도</td><td class="n">${D.n_viol_R}</td><td>3단계 구조 요소 조정</td><td><span class="tic"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></td></tr></table>`;
+const tgt=1.33;
+const kpis5=`<div class="kpis" style="grid-template-columns:repeat(5,1fr)">
+${kpi('Ppk · 기준 B',f(D.PpkB),'목표 ≥ 1.33 △ · Pp '+f(D.PpB))}
+${kpi('Ppk · 기준 A',f(D.PpkA,1),'판정 범위 '+D.lslA+'~'+D.uslA)}
+${kpi('Cwk · 기준 B',f(D.CwkB),'부분군 내 변동')}
+${kpi('안정성','불안정','규칙 위반 '+nv+' · Pp·Ppk 보고')}
+${kpi('분포','비정규','왜도 '+f(D.skew)+' · 첨도 '+f(D.kurt)+' · 경험 Ppk '+f(D.PpkB_emp))}
+</div>`;
+const M=document.getElementById('main');
+if(V==='A'){
+  M.innerHTML=chipsHTML+kpis5+`
+  <div class="card" style="flex:1.25"><h3>X̄ 관리도 <small>부분군 n = 5, 100타 간격 · ${D.n_sub}개</small></h3><svg id="xb"></svg></div>
+  <div class="card" style="flex:.45"><h3>R 관리도</h3><svg id="rc"></svg></div>
+  <div class="row" style="grid-template-columns:1.1fr 1fr 1fr;flex:1.05">
+    <div class="card"><h3>분포 <small>n = ${D.n.toLocaleString('en').replace(/,/g,' ')}</small></h3><svg id="hs"></svg></div>
+    <div class="card"><h3>일자별 Ppk <small>기준 B</small></h3><svg id="dy"></svg></div>
+    <div class="card"><h3>규칙 위반</h3>${violTable}</div>
+  </div>`;
+}else if(V==='B'){
+  M.innerHTML=`<div class="row" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;flex:1">
+  ${['CH-PT','CH-P1','CH-P2','CH-P5'].map(k=>{const d=DATA[k];const n=Object.values(d.rules).reduce((a,b)=>a+b,0);return `<div class="card" style="${k==KEY?'outline:2px solid #323439':''}">
+    <h3>${d.name} <small>${d.cls}</small></h3>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px">
+      ${[['Ppk B',f(d.PpkB)+' △'],['Ppk A',f(d.PpkA,1)],['Cwk B',f(d.CwkB)],['위반',n]].map(([l,v])=>`<div class="kpi" style="background:#CFD4DA55;padding:8px 12px"><span class="l">${l}</span><span class="v" style="font-size:24px">${v}</span></div>`).join('')}
+    </div><svg id="m_${k}"></svg></div>`}).join('')}
+  </div>
+  <div class="row" style="grid-template-columns:2fr 1fr;flex:.42">
+    <div class="card"><h3>불량률 p 관리도 <small>일 단위 · %</small></h3><svg id="pc"></svg></div>
+    <div class="card"><h3>불량 유형</h3><svg id="ty"></svg></div>
+  </div>`;
+}else{
+  M.innerHTML=`<div class="row" style="grid-template-columns:1.6fr 1fr;flex:1">
+   <div style="display:flex;flex-direction:column;gap:14px;min-height:0">${chipsHTML}
+     <div class="card" style="flex:1.6"><h3>X̄ 관리도 <small>부분군 n = 5, 100타 간격 · ${D.n_sub}개</small></h3><svg id="xb"></svg></div>
+     <div class="card" style="flex:.55"><h3>R 관리도</h3><svg id="rc"></svg></div>
+     <div class="card" style="flex:.95"><h3>규칙 위반</h3>${violTable}</div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+     <div class="row" style="grid-template-columns:1fr 1fr">${kpi('Ppk · 기준 B',f(D.PpkB),'목표 ≥ 1.33 △')}${kpi('Ppk · 기준 A',f(D.PpkA,1),D.lslA+'~'+D.uslA)}</div>
+     <div class="row" style="grid-template-columns:1fr 1fr 1fr">${kpi('Cwk · B',f(D.CwkB),'부분군 내')}${kpi('안정성','불안정','위반 '+nv)}${kpi('분포','비정규','경험 Ppk '+f(D.PpkB_emp))}</div>
+     <div class="card" style="flex:1.2"><h3>분포 <small>n = ${D.n.toLocaleString('en').replace(/,/g,' ')}</small></h3><svg id="hs"></svg></div>
+     <div class="card" style="flex:1"><h3>일자별 Ppk <small>기준 B</small></h3><svg id="dy"></svg></div>
+   </div></div>`;
+}
+requestAnimationFrame(()=>{
+  const g=id=>document.getElementById(id);
+  if(g('xb'))lineChart(g('xb'),D.xbar,{cl:D.cl,ucl:D.ucl,lcl:D.lcl,specB:[D.lslB,D.uslB],marks:viol1,dates:D.sub_date,xlab:true});
+  if(g('rc'))lineChart(g('rc'),D.rng,{cl:D.rcl,ucl:D.rucl,dates:D.sub_date,w:.9});
+  if(g('hs'))hist(g('hs'),D);
+  if(g('dy'))bars(g('dy'),D.daily,{target:tgt,max:3});
+  ['CH-PT','CH-P1','CH-P2','CH-P5'].forEach(k=>{const s=g('m_'+k);if(s){const d=DATA[k];lineChart(s,d.xbar,{cl:d.cl,ucl:d.ucl,lcl:d.lcl,specB:[d.lslB,d.uslB],marks:d.viol.filter(v=>v[1]===1).map(v=>v[0]),dates:d.sub_date,xlab:true,clipLo:d.lslB-(d.uslB-d.lslB)*.3,clipHi:d.uslB+(d.uslB-d.lslB)*.3})}});
+  if(g('pc')){const P=DATA.p;lineChart(g('pc'),P.p,{cl:P.cl,ucl:Math.max(...P.ucl),dates:P.dates,xlab:true,marks:P.p.map((v,i)=>v>P.ucl[i]?i:-1).filter(i=>i>=0)})}
+  if(g('ty')){const t=DATA.p.by_type;const s=g('ty');const [W,H]=frame(s);const ks=Object.keys(t).sort((a,b)=>t[b]-t[a]);const mx=Math.max(...Object.values(t));
+    ks.forEach((k,i)=>{const y=10+i*((H-20)/3);const w=(W-140)*t[k]/mx;txt(s,0,y+20,k,{'font-size':13,fill:C.tx});el('rect',{x:80,y:y+6,width:w,height:20,rx:4,fill:[C.sub,C.mid,C.chip][i]},s);txt(s,86+w,y+21,t[k]+'개',{'font-size':12})})}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+# 프레스 라인 정비 작업 표 (설계서 4.3절) — 모든 값은 학습·시연용 가상값이다.
+# 표 연결은 GEIA-STD-0007-B 구조를 따른다(CA 업무, CB 세부 업무, CI 업무 보급품, BH 고장 유형별 업무).
+# 자료 요소 이름·형식은 따르지 않는다.
+#
+# code: Task Code 7자리 (MIL-STD-1388-2B DED 427)
+#   1 작업 기능  H 교체, J 수리, N 고장 위치 찾기, D 조정, A 점검, P 윤활, Q 청소
+#   2 주기       G 비계획(고장 정비), B 계획(가동 시간·타수), C 매일, L 매주, P 매월
+#   3 정비 수준  O 현장(장비 위), F 정비실(장비 밖)
+#   4 기관 구분  O 고정(해당 없음)
+#   5 가동 상태  A 장비 정지, B 가동 중 작업
+#   6~7 순번     AA부터
+# min: 세부 작업 시간(분). 진단·접근·교체·재조립·조정 시험 (MIL-HDBK-470A 4.4.1.6 Mct 요소, 수리 기록과 같은 5요소)
+# parts: 투입 부품 [LCN, 수량]. 교체(H) 작업은 자기 LCN 부품을 반드시 넣는다(1388-2B 표 CI 규칙 b)
+# modes: 이 작업으로 고치는 FMECA 고장 모드 (BH). 비계획 작업만
+# interval_h: 계획 작업 주기(가동 시간). 타수 기준은 SPM 30으로 환산
+# tools: [[품번, 수량], …] 공구·시험 장비·정비 물자. 품번·규격·제작사·단가는 config/press_line_support.yaml 대장에 있다.
+# caution: 주의 사항
+# pre: 예비 절차(이 작업 전에 하는 작업), post: 차후 절차(이 작업 뒤에 하는 작업). ["LCN Task Code"]로 참조만 한다.
+#   예비·차후 절차 시간은 참조한 작업에 이미 있으므로 이 작업에 더하지 않는다.
+# support: true 는 다른 작업의 예비·차후 절차로만 쓰는 준비 작업(전원 차단·잠금, 금형 탈착). 빈도·MTTR 계산에서 뺀다.
+#   준비 작업 시간은 본 작업의 접근 시간에 이미 들어 있다고 본다(두 번 세지 않음).
+
+annual_operating_hours: 8760
+
+tasks:
+  # ---------------------------------------------------------------- 준비 작업 (선행 작업 전용)
+  - {lcn: U, code: WGOOAAA, name: 언코일러 전원 차단·잠금, min: [0, 10, 0, 0, 0], support: true,
+     tools: [[TL-1601, 1], [TL-1303, 1]], caution: "코일 잔여 장력 해제 후 진입. 맨드릴 축소 상태 확인"}
+  - {lcn: L, code: WGOOAAA, name: 레벨러 전원 차단·잠금, min: [0, 10, 0, 0, 0], support: true,
+     tools: [[TL-1601, 1], [TL-1303, 1]], caution: "롤 사이 소재 제거 후 진입. 롤 회전 관성 정지 확인"}
+  - {lcn: F, code: WGOOAAA, name: 피더 전원·공압 차단·잠금, min: [0, 10, 0, 0, 0], support: true,
+     tools: [[TL-1601, 1], [TL-1303, 1]], caution: "공압 잔압 배출 확인. 서보 브레이크 해제 금지"}
+  - {lcn: P, code: WGOOAAA, name: 프레스 전원·공압 차단·잠금, min: [0, 15, 0, 0, 0], support: true,
+     tools: [[TL-1601, 1], [TL-1303, 1], [TL-1602, 2]], caution: "플라이휠 완전 정지 확인. 슬라이드 하강 방지용 안전 블록 설치"}
+  - {lcn: D, code: WGFOAAA, name: 금형 탈착·정비실 이동, min: [0, 40, 0, 0, 0], support: true, pre: ["P WGOOAAA"],
+     tools: [[TL-1401, 1], [TL-1402, 1], [TL-1403, 2]], caution: "금형 무게 확인 후 줄걸이. 상·하형 맞춤 상태로 이동"}
+  - {lcn: U, code: BGOOAAA, name: 언코일러 잠금 해제·운전 복귀 시험, min: [0, 0, 0, 0, 10], support: true,
+     tools: [[TL-1301, 1]], caution: "작업자 철수·공구 회수 확인 후 잠금 해제. 저속 풀기 1회"}
+  - {lcn: L, code: BGOOAAA, name: 레벨러 잠금 해제·운전 복귀 시험, min: [0, 0, 0, 0, 15], support: true,
+     tools: [[TL-1208, 1]], caution: "시험 소재 1 m 교정 후 평탄도 확인"}
+  - {lcn: F, code: BGOOAAA, name: 피더 잠금 해제·운전 복귀 시험, min: [0, 0, 0, 0, 15], support: true,
+     tools: [[TL-1209, 1]], caution: "공압 복구 후 시험 이송 10회, 피치 확인"}
+  - {lcn: P, code: BGOOAAA, name: 프레스 잠금 해제·운전 복귀 시험, min: [0, 0, 0, 0, 20], support: true,
+     tools: [[TL-1212, 1]], caution: "안전 블록 제거 확인. 촌동 → 1행정 → 연속 순서로 복귀"}
+  - {lcn: D, code: GGOOAAA, name: 금형 장착·시타발, min: [0, 40, 0, 0, 20], support: true, pre: ["P WGOOAAA"], post: ["P BGOOAAA"],
+     tools: [[TL-1401, 1], [TL-1201, 1], [TL-1103, 1], [TL-1106, 1]], caution: "다이 높이 재설정 후 시타발 3개 초물 검사"}
+  # ---------------------------------------------------------------- 언코일러 (비계획)
+  - {lcn: UAA03, code: HGOOAAA, name: 확장 솔레노이드 밸브 교체, min: [40, 20, 30, 15, 30], parts: [[UAA03, 1]], modes: [FM-UNC-1],
+     tools: [[TL-1109, 1], [TL-1301, 1], [MT-1703, 1]], caution: "유압 잔압 배출 후 분리. 코일 단자 번호 표시", pre: ["U WGOOAAA"], post: ["U BGOOAAA"]}
+  - {lcn: UAC01, code: HGOOAAA, name: 브레이크 패드 교체, min: [20, 30, 40, 20, 40], parts: [[UAC01, 1]], modes: [FM-UNC-2],
+     tools: [[TL-1101, 1], [TL-1105, 1], [TL-1205, 1]], caution: "패드 두께 3 mm 이하면 교체. 디스크 면 기름 오염 금지", pre: ["U WGOOAAA"], post: ["U BGOOAAA"]}
+  - {lcn: UAB, code: NGOOAAA, name: 구동부 과부하 원인 확인·복귀, min: [60, 10, 0, 0, 30], modes: [FM-UNC-3],
+     tools: [[TL-1301, 1], [TL-1302, 1]], caution: "과부하 계전기 재설정 전 원인 확인. 반복 작동 시 전동기 절연 측정", pre: ["U WGOOAAA"], post: ["U BGOOAAA"]}
+  # ---------------------------------------------------------------- 레벨러 (비계획)
+  - {lcn: LAA02, code: HGOOAAA, name: 롤 베어링 교체, min: [50, 60, 60, 40, 40], parts: [[LAA02, 2]], modes: [FM-LEV-1],
+     tools: [[TL-1111, 1], [TL-1501, 1], [TL-1203, 1]], caution: "베어링 가열 120 ℃ 이하. 좌우 동시 교체", pre: ["L WGOOAAA"], post: ["L BGOOAAA"]}
+  - {lcn: LAA01, code: JGFOAAA, name: 교정 롤 연마, min: [30, 60, 120, 40, 40], modes: [FM-LEV-2],
+     tools: [[TL-1503, 1], [TL-1211, 1], [TL-1401, 1]], caution: "연마 후 롤 지름 차이 기준 이내 확인", pre: ["L WGOOAAA"], post: ["L BGOOAAA"]}
+  - {lcn: LAB02, code: DGOOAAA, name: 롤 간격 재조정·체결, min: [40, 15, 0, 10, 45], modes: [FM-LEV-3],
+     tools: [[TL-1203, 1], [TL-1204, 1], [TL-1102, 1], [TL-1106, 1]], caution: "좌우 간격을 같은 기준으로 측정. 체결 토크 기록", pre: ["L WGOOAAA"], post: ["L BGOOAAA"]}
+  # ---------------------------------------------------------------- NC 롤 피더 (비계획)
+  - {lcn: FAB03, code: HGOOAAA, name: 엔코더 교체, min: [45, 20, 25, 15, 40], parts: [[FAB03, 1]], modes: [FM-FED-1],
+     tools: [[TL-1603, 1], [TL-1304, 1]], caution: "교체 후 원점 복귀·피치 시험 이송 10회", pre: ["F WGOOAAA"], post: ["F BGOOAAA"]}
+  - {lcn: FAA01, code: DGOOAAA, name: 이송 롤 압력 조정·탈지, min: [30, 10, 0, 5, 30], modes: [FM-FED-2],
+     tools: [[TL-1213, 1], [MT-1701, 1], [MT-1702, 5]], caution: "세척제가 롤 베어링에 들어가지 않게 한다", pre: ["F WGOOAAA"], post: ["F BGOOAAA"]}
+  - {lcn: FAC01, code: HGOOAAA, name: 릴리스 솔레노이드 밸브 교체, min: [40, 15, 20, 10, 35], parts: [[FAC01, 1]], modes: [FM-FED-3],
+     tools: [[TL-1109, 1], [TL-1301, 1]], caution: "릴리스 각도를 크랭크 각도에 맞춰 재설정", pre: ["F WGOOAAA"], post: ["F BGOOAAA"]}
+  # ---------------------------------------------------------------- 기계식 프레스 (비계획)
+  - {lcn: PAB01, code: HGOOAAA, name: 클러치·브레이크 라이닝 교체, min: [60, 90, 120, 90, 60], parts: [[PAB01, 1]], modes: [FM-PRS-1],
+     tools: [[TL-1103, 1], [TL-1106, 1], [TL-1204, 1], [TL-1212, 1], [TL-1401, 1]], caution: "교체 후 정지 각도·정지 시간 측정, 기준 이내일 때만 운전 재개", pre: ["P WGOOAAA"], post: ["PAB01 ALOOAAA", "P BGOOAAA"]}
+  - {lcn: PAC02, code: HGOOAAA, name: 크랭크 메인 베어링 교체, min: [90, 120, 180, 120, 90], parts: [[PAC02, 1]], modes: [FM-PRS-2],
+     tools: [[TL-1401, 1], [TL-1502, 1], [TL-1206, 1], [TL-1104, 1], [TL-1107, 1]], caution: "크랭크축 지지 후 분리. 조립 후 윤활 확인·공운전 30분", pre: ["P WGOOAAA"], post: ["P BGOOAAA"]}
+  - {lcn: PAE01, code: HGOOAAA, name: 윤활 펌프 교체, min: [45, 20, 40, 15, 30], parts: [[PAE01, 1]], modes: [FM-PRS-3],
+     tools: [[TL-1110, 1], [TL-1214, 1]], caution: "교체 후 공기 빼기. 분배 밸브 토출 전 지점 확인", pre: ["P WGOOAAA"], post: ["P BGOOAAA"]}
+  - {lcn: PAF01, code: DGOOAAA, name: 과부하 장치 복귀·다이 높이 재설정, min: [30, 10, 0, 10, 40], modes: [FM-PRS-4],
+     tools: [[TL-1506, 1], [TL-1201, 1]], caution: "작동 원인(이중 투입·다이 높이) 확인 전 복귀 금지", pre: ["P WGOOAAA"], post: ["P BGOOAAA"]}
+  - {lcn: PAD02, code: HGOOAAA, name: 슬라이드 조정 전동기 교체, min: [40, 40, 50, 30, 40], parts: [[PAD02, 1]], modes: [FM-PRS-5],
+     tools: [[TL-1301, 1], [TL-1404, 1]], caution: "슬라이드 하강 방지 블록 설치 상태에서 작업", pre: ["P WGOOAAA"], post: ["P BGOOAAA"]}
+  # ---------------------------------------------------------------- 프레스 금형 (비계획)
+  - {lcn: DAA01, code: JGFOAAA, name: 펀치 재연마, min: [20, 30, 60, 30, 40], modes: [FM-DIE-1],
+     tools: [[TL-1504, 1], [TL-1202, 1], [TL-1210, 1]], caution: "1회 연마량 기준 이내. 누적 연마량 기록", pre: ["D WGFOAAA"], post: ["D GGOOAAA"]}
+  - {lcn: DAB01, code: JGFOAAA, name: 다이 R부 연마, min: [30, 40, 90, 30, 50], modes: [FM-DIE-2],
+     tools: [[TL-1505, 1], [TL-1207, 1], [TL-1217, 1]], caution: "R 치수를 R 게이지로 확인. 과연마 금지", pre: ["D WGFOAAA"], post: ["D GGOOAAA"]}
+  - {lcn: DAA03, code: HGOOAAA, name: 스트리퍼 스프링 일괄 교체, min: [20, 40, 20, 30, 30], parts: [[DAA03, 8]], modes: [FM-DIE-3],
+     tools: [[TL-1112, 1], [TL-1101, 1], [TL-1108, 1]], caution: "스프링은 8개 일괄 교체. 길이 편차 확인", pre: ["D WGFOAAA"], post: ["D GGOOAAA"]}
+
+  # ---------------------------------------------------------------- 계획 정비 (MTTR 계산에서 뺀다)
+  - {lcn: PAB01, code: ALOOAAA, name: 클러치 정지 각도 측정, min: [0, 5, 0, 0, 15], interval_h: 168,
+     tools: [[TL-1212, 1]], caution: "기준 초과 시 즉시 정지, 라이닝 교체(PAB01 HGOOAAA)"}
+  - {lcn: PAE01, code: PCOOBAA, name: 윤활 상태 확인·보충, min: [0, 0, 0, 0, 10], interval_h: 24,
+     tools: [[TL-1507, 1], [MT-1704, 10]], caution: "지정 윤활유만 사용. 유면 하한 이하면 펌프 점검"}
+  - {lcn: LAA02, code: APOOAAA, name: 롤 베어링 온도·진동 점검, min: [0, 15, 0, 10, 20], interval_h: 720,
+     tools: [[TL-1215, 1], [TL-1216, 1]], caution: "같은 위치·같은 조건에서 측정해 추세 비교"}
+  - {lcn: FAA01, code: QLOOAAA, name: 이송 롤 청소, min: [0, 10, 0, 5, 15], interval_h: 168,
+     tools: [[MT-1701, 1], [MT-1702, 5]], caution: "전원 차단 상태에서 청소", pre: ["F WGOOAAA"], post: ["F BGOOAAA"]}
+  - {lcn: DAA01, code: JBFOAAA, name: 펀치 정기 재연마(10만 타), min: [0, 30, 60, 30, 40], interval_h: 55.6,
+     tools: [[TL-1504, 1], [TL-1202, 1]], caution: "누적 연마량이 한계에 가까우면 펀치 교체 계획", pre: ["D WGFOAAA"], post: ["D GGOOAAA"]}

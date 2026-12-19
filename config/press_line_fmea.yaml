@@ -1,0 +1,260 @@
+# 프레스 라인 FMECA·P-FMEA 초기 분석 (가정값, source = synthetic)
+# P-FMEA 고장 모드 3종(주름·터짐·버)은 KAMP 프레스 데이터의 실제 불량 유형이다.
+# 원인·관리·S·O·D는 학습용 가정이다. 평가표: docs/references/fmea-criteria.md
+# FMECA 심각도 범주: MIL-STD-1629A (I 재앙적, II 치명적, III 경미, IV 사소)
+# beta_class: actual_loss / probable_loss / possible_loss / no_effect (config/profiles/general.yaml)
+
+process_steps:
+  - {id: ST-10, name: 코일 풀기, order: 1}
+  - {id: ST-20, name: 소재 교정, order: 2}
+  - {id: ST-30, name: 소재 이송, order: 3}
+  - {id: ST-40, name: 프레스 성형, order: 4}
+
+fmeca_modes:
+  # 언코일러
+  - {id: FM-UNC-1, equipment: EQ-UNC, function: 코일 고정·풀기, mode: 맨드릴 확장 불량, effect: "코일 미끄럼·라인 정지", severity_cat: III, alpha: 0.40, beta_class: actual_loss, tacit: false}
+  - {id: FM-UNC-2, equipment: EQ-UNC, function: 코일 고정·풀기, mode: 브레이크 마모, effect: "코일 과다 풀림", severity_cat: III, alpha: 0.35, beta_class: probable_loss, tacit: true}
+  - {id: FM-UNC-3, equipment: EQ-UNC, function: 코일 고정·풀기, mode: 구동 모터 과부하 정지, effect: "라인 정지", severity_cat: IV, alpha: 0.25, beta_class: actual_loss, tacit: false}
+  # 레벨러
+  - {id: FM-LEV-1, equipment: EQ-LEV, function: 소재 평탄도 교정, mode: 롤 베어링 손상, effect: "소음·진동, 평탄도 불량", severity_cat: III, alpha: 0.40, beta_class: probable_loss, tacit: true}
+  - {id: FM-LEV-2, equipment: EQ-LEV, function: 소재 평탄도 교정, mode: 롤 표면 마모·흠집, effect: "소재 표면 흠집 전사", severity_cat: III, alpha: 0.35, beta_class: probable_loss, tacit: true}
+  - {id: FM-LEV-3, equipment: EQ-LEV, function: 소재 평탄도 교정, mode: 롤 간격 조정 기구 풀림, effect: "교정량 변동", severity_cat: IV, alpha: 0.25, beta_class: possible_loss, tacit: true}
+  # 피더
+  - {id: FM-FED-1, equipment: EQ-FED, function: 정해진 피치로 소재 이송, mode: 서보 엔코더 이상, effect: "이송 정지", severity_cat: III, alpha: 0.30, beta_class: actual_loss, tacit: false}
+  - {id: FM-FED-2, equipment: EQ-FED, function: 정해진 피치로 소재 이송, mode: 이송 롤 미끄럼, effect: "이송 피치 오차 → 버·위치 불량", severity_cat: III, alpha: 0.45, beta_class: probable_loss, tacit: true}
+  - {id: FM-FED-3, equipment: EQ-FED, function: 정해진 피치로 소재 이송, mode: 릴리스 타이밍 불량, effect: "소재 걸림", severity_cat: IV, alpha: 0.25, beta_class: possible_loss, tacit: true}
+  # 기계식 프레스
+  - {id: FM-PRS-1, equipment: EQ-PRS, function: 설정 압력·시간으로 가압, mode: 클러치·브레이크 마모, effect: "슬라이드 정지 위치 이탈, 작업자 끼임 위험", severity_cat: I, alpha: 0.20, beta_class: possible_loss, tacit: true}
+  - {id: FM-PRS-2, equipment: EQ-PRS, function: 설정 압력·시간으로 가압, mode: 크랭크 베어링 과열, effect: "라인 정지", severity_cat: II, alpha: 0.20, beta_class: actual_loss, tacit: true}
+  - {id: FM-PRS-3, equipment: EQ-PRS, function: 설정 압력·시간으로 가압, mode: 윤활 펌프 고장, effect: "마찰부 손상", severity_cat: II, alpha: 0.25, beta_class: probable_loss, tacit: false}
+  - {id: FM-PRS-4, equipment: EQ-PRS, function: 설정 압력·시간으로 가압, mode: 과부하 보호 장치 작동, effect: "라인 정지", severity_cat: III, alpha: 0.20, beta_class: actual_loss, tacit: true}
+  - {id: FM-PRS-5, equipment: EQ-PRS, function: 설정 압력·시간으로 가압, mode: 슬라이드 조정 모터 고장, effect: "다이 높이 조정 불가", severity_cat: III, alpha: 0.15, beta_class: actual_loss, tacit: false}
+  # 금형
+  - {id: FM-DIE-1, equipment: EQ-DIE, function: 제품 형상 성형·전단, mode: 펀치 마모, effect: "버 발생", severity_cat: III, alpha: 0.45, beta_class: probable_loss, tacit: true}
+  - {id: FM-DIE-2, equipment: EQ-DIE, function: 제품 형상 성형·전단, mode: 다이 R부 마모·흠집, effect: "터짐 발생", severity_cat: III, alpha: 0.35, beta_class: probable_loss, tacit: true}
+  - {id: FM-DIE-3, equipment: EQ-DIE, function: 제품 형상 성형·전단, mode: 스트리퍼 스프링 파손, effect: "제품 걸림·금형 손상", severity_cat: II, alpha: 0.20, beta_class: actual_loss, tacit: false}
+
+# P-FMEA: 고장·불량이 발생했을 때만 행을 만든다(설계서 4.4절). 행마다 발생 근거(trigger)를 가리킨다.
+# 열 구성: AIAG-VDA 7단계 양식 34열(docs/references/pfmea-template-review.md). 고장 모드 = KAMP 불량 유형(defect_type 1·2·3)
+# work_element_4m: 핸드북 3.2.3의 4M 범주(Machine, Man, Material, EnvironMent)와 추가 범주(Method, Measurement)만 쓴다.
+pfmea_item:
+  process_item: 프레스 라인
+  function: 코일 소재를 풀고 교정·이송한 뒤 프레스 성형으로 ED5260 제품 형상을 만든다
+pfmea:
+  - id: PF-01
+    step: ST-40
+    defect_type: 1
+    element: 블랭크 홀더 압력
+    work_element_4m: Machine
+    func_step: "소재 유입을 제어하며 성형해 플랜지 외관을 확보한다 (제품특성: 플랜지 외관)"
+    func_element: "블랭크 홀더 압력을 설정 구간 안으로 유지한다 (공정특성: 압력 1)"
+    effect_plant: "주름 제품 선별, 일부 폐기"
+    effect_ship_to: "외관 불량 로트 선별"
+    effect_end_user: "제품 외관 품질 저하"
+    S: 7
+    mode: 주름 발생
+    cause: 블랭크 홀더 압력 부족
+    characteristic: CH-P1
+    prevention: 숙련자가 주름을 보고 압력 조정
+    prevention_type: behavioral
+    O: 7
+    detection: 작업자 육안 검사
+    D: 8
+    linked_fmeca: [FM-LEV-3]
+    prev_action: "압력 1의 기준 B 관리 범위를 정하고, 이탈 시 조정 순서를 지식 카드(KC-PF-01)로 표준화한다"
+    det_action: "압력 1을 I-MR 관리도로 감시하고 관리 한계 이탈 시 즉시 알람"
+    owner: 생산기술팀
+    target_date: "2020.11.02."
+    s_new: 7
+    o_new: 4
+    d_new: 5
+    remark: ""
+    data_availability: 착수 가능
+    data_columns: "pressure_1 (press_measurement, 타별)"
+    standard_memo: "압력 1을 관리 계획서 관리 항목으로 등록하고 기준 B 규격을 쓴다"
+  - id: PF-02
+    step: ST-40
+    defect_type: 1
+    element: 레벨러 교정 소재
+    work_element_4m: Material
+    func_step: "소재 유입을 제어하며 성형해 플랜지 외관을 확보한다 (제품특성: 플랜지 외관)"
+    func_element: "평탄도가 교정된 소재를 금형에 공급한다 (공정특성: 소재 평탄도 - 데이터셋 미수집)"
+    effect_plant: "주름 제품 선별, 일부 폐기"
+    effect_ship_to: "외관 불량 로트 선별"
+    effect_end_user: "제품 외관 품질 저하"
+    S: 7
+    mode: 주름 발생
+    cause: 소재 평탄도 불량
+    characteristic: ""
+    prevention: 레벨러 롤 간격 수시 점검(기준 없음)
+    prevention_type: behavioral
+    O: 6
+    detection: 작업자 육안 검사
+    D: 8
+    linked_fmeca: [FM-LEV-1, FM-LEV-2]
+    prev_action: "레벨러 롤 베어링 점검(작업 LAA02 APOOAAA)을 계획 정비로 운영하고 롤 간격 기준값을 정한다"
+    det_action: "레벨러 고장 기록과 주름 발생일을 함께 보고, 레벨러 고장 직후 성형품은 초물 검사를 강화한다"
+    owner: 설비보전팀
+    target_date: "2020.11.02."
+    s_new: 7
+    o_new: 5
+    d_new: 7
+    remark: "원인 설비는 레벨러(ST-20). 장비 FMECA FM-LEV-1·2와 연결"
+    data_availability: 부분 가능
+    data_columns: "직접 데이터 없음. 간접: failure_event (FM-LEV-1·2), pm_event (EQ-LEV)"
+    standard_memo: "평탄도 계측이 없으므로 레벨러 정비 이력을 대리 지표로 쓰고, 그 한계를 기준서에 적는다"
+  - id: PF-03
+    step: ST-40
+    defect_type: 2
+    element: 가압력 설정
+    work_element_4m: Machine
+    func_step: "설정 가압력으로 성형해 성형부를 터짐 없이 만든다 (제품특성: 성형부 무결함)"
+    func_element: "가압력을 설정 구간 안으로 유지한다 (공정특성: 압력 합계)"
+    effect_plant: "터짐 제품 폐기, 로트 폐기 가능"
+    effect_ship_to: "조립 불가, 로트 반품"
+    effect_end_user: "제품 기능 상실"
+    S: 8
+    mode: 터짐 발생
+    cause: 가압력 과다
+    characteristic: CH-P5
+    prevention: 압력 상한 설정값 관리
+    prevention_type: behavioral
+    O: 6
+    detection: 작업자 육안 검사
+    D: 8
+    linked_fmeca: []
+    prev_action: "압력 합계 상한을 기준 B로 설비에 설정하고 설정값 변경 승인 절차를 둔다"
+    det_action: "압력 합계를 I-MR 관리도로 감시하고 상한 접근 시 즉시 알람"
+    owner: 생산기술팀
+    target_date: "2020.11.02."
+    s_new: 8
+    o_new: 4
+    d_new: 5
+    remark: ""
+    data_availability: 착수 가능
+    data_columns: "pressure_5 (press_measurement, 타별)"
+    standard_memo: "압력 합계를 관리 항목으로 등록한다"
+  - id: PF-04
+    step: ST-40
+    defect_type: 2
+    element: 가압 시간 설정
+    work_element_4m: Machine
+    func_step: "설정 가압력으로 성형해 성형부를 터짐 없이 만든다 (제품특성: 성형부 무결함)"
+    func_element: "가압 시간을 설정 구간 안으로 유지한다 (공정특성: 가압 시간)"
+    effect_plant: "터짐 제품 폐기, 로트 폐기 가능"
+    effect_ship_to: "조립 불가, 로트 반품"
+    effect_end_user: "제품 기능 상실"
+    S: 8
+    mode: 터짐 발생
+    cause: 가압 시간 과다
+    characteristic: CH-PT
+    prevention: 사이클 시간 설정값 관리
+    prevention_type: behavioral
+    O: 5
+    detection: 작업자 육안 검사
+    D: 8
+    linked_fmeca: [FM-PRS-1]
+    prev_action: "클러치 정지 각도 측정(작업 PAB01 ALOOAAA)을 계획 정비로 운영해 정지 지연을 미리 막는다"
+    det_action: "가압 시간을 I-MR 관리도로 감시하고 관리 한계 이탈 시 즉시 알람"
+    owner: 설비보전팀
+    target_date: "2020.11.02."
+    s_new: 8
+    o_new: 4
+    d_new: 5
+    remark: "가압 시간 과다는 클러치·브레이크 마모(FM-PRS-1)로 정지가 늦어질 때도 생긴다"
+    data_availability: 착수 가능
+    data_columns: "press_time_ms (press_measurement, 타별)"
+    standard_memo: "가압 시간을 관리 항목으로 등록하고, 정지 각도 측정 기록과 함께 본다"
+  - id: PF-05
+    step: ST-40
+    defect_type: 2
+    element: 금형 다이 R부
+    work_element_4m: Machine
+    func_step: "설정 가압력으로 성형해 성형부를 터짐 없이 만든다 (제품특성: 성형부 무결함)"
+    func_element: "다이 R부 형상을 유지해 소재 유동을 고르게 한다 (공정특성: 다이 R부 상태 - 데이터셋 미수집)"
+    effect_plant: "터짐 제품 폐기, 로트 폐기 가능"
+    effect_ship_to: "조립 불가, 로트 반품"
+    effect_end_user: "제품 기능 상실"
+    S: 8
+    mode: 터짐 발생
+    cause: 다이 R부 마모
+    characteristic: ""
+    prevention: 숙련자 판단에 따른 금형 연마
+    prevention_type: behavioral
+    O: 7
+    detection: 작업자 육안 검사
+    D: 8
+    linked_fmeca: [FM-DIE-2]
+    prev_action: "R부 검사·연마 기준표(KC-PF-05)를 적용하고 타수 기준 점검 주기를 정한다"
+    det_action: "같은 위치 터짐이 반복되면 R부 확대 검사를 즉시 한다"
+    owner: 금형팀
+    target_date: "2020.11.02."
+    s_new: 8
+    o_new: 4
+    d_new: 6
+    remark: ""
+    data_availability: 부분 가능
+    data_columns: "직접 데이터 없음. 간접: stroke_no (타수), failure_event (FM-DIE-2)"
+    standard_memo: "R부 마모 계측이 없으므로 타수 기준 점검 주기로 관리하고, 그 한계를 기준서에 적는다"
+  - id: PF-06
+    step: ST-40
+    defect_type: 3
+    element: 금형 펀치
+    work_element_4m: Machine
+    func_step: "소재를 전단해 절단면을 만든다 (제품특성: 절단면 버 높이)"
+    func_element: "펀치 날 상태를 유지한다 (공정특성: 압력 2)"
+    effect_plant: "버 제거 재작업"
+    effect_ship_to: "취급 시 베임 위험, 로트 선별"
+    effect_end_user: "취급 시 베임 위험"
+    S: 6
+    mode: 버 발생
+    cause: 펀치 마모
+    characteristic: CH-P2
+    prevention: 타수 기준 없이 숙련자 판단으로 교체
+    prevention_type: behavioral
+    O: 8
+    detection: 작업자 촉각 검사
+    D: 8
+    linked_fmeca: [FM-DIE-1]
+    prev_action: "펀치 정기 재연마(작업 DAA01 JBFOAAA, 10만 타)를 운영한다(KC-PF-06)"
+    det_action: "압력 2 추세를 관리도로 보고, 버 높이 점검표로 정기 측정한다"
+    owner: 금형팀
+    target_date: "2020.11.02."
+    s_new: 6
+    o_new: 4
+    d_new: 5
+    remark: ""
+    data_availability: 착수 가능
+    data_columns: "pressure_2, stroke_no (press_measurement, 타별)"
+    standard_memo: "압력 2를 관리 항목으로 등록하고, 재연마 주기를 타수로 정한다"
+  - id: PF-07
+    step: ST-40
+    defect_type: 3
+    element: 피더 이송 롤
+    work_element_4m: Machine
+    func_step: "소재를 전단해 절단면을 만든다 (제품특성: 절단면 버 높이)"
+    func_element: "정해진 피치로 소재를 금형에 넣는다 (공정특성: 이송 피치 - 데이터셋 미수집)"
+    effect_plant: "버 제거 재작업"
+    effect_ship_to: "취급 시 베임 위험, 로트 선별"
+    effect_end_user: "취급 시 베임 위험"
+    S: 6
+    mode: 버 발생
+    cause: 이송 피치 오차
+    characteristic: ""
+    prevention: 피더 롤 압력 수시 조정
+    prevention_type: behavioral
+    O: 6
+    detection: 작업자 촉각 검사
+    D: 8
+    linked_fmeca: [FM-FED-2]
+    prev_action: "이송 롤 청소(작업 FAA01 QLOOAAA)를 매주 계획 정비로 운영한다"
+    det_action: "버가 이송 방향 한쪽에만 생기면 피치 오차로 보고 피더를 점검한다"
+    owner: 설비보전팀
+    target_date: "2020.11.02."
+    s_new: 6
+    o_new: 5
+    d_new: 7
+    remark: "원인 설비는 NC 롤 피더(ST-30)"
+    data_availability: 현 데이터로 불가
+    data_columns: "직접 데이터 없음. 간접: failure_event (FM-FED-2)"
+    standard_memo: "이송 피치 계측(엔코더 값 수집)이 선행 과제. 기준서에는 미계측 항목으로 적는다"

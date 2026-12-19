@@ -1,0 +1,32 @@
+# 가상 데이터 생성 설정 (data-strategy.md 4장)
+# 모든 값은 학습·시연용 가정값이다. 실제 설비의 신뢰성 자료가 아니다.
+# 분포 근거: 고장 간격 = 와이블 (MIL-HDBK-338B 5장), 수리·지연 시간 = 로그정규 (MIL-HDBK-470A 4.4.3.1)
+
+seed: 20201216
+start: "2020-05-04T00:00:00"   # 프레스 실데이터 첫날
+period_hours: 8760
+# 형식지화(지식 카드 표준화) 적용 시점. 이전 = before, 이후 = after
+knowledge_effective: "2020-11-02T00:00:00"
+
+# 장비: true_mtbf = 고장 사건을 만들 때 쓰는 "현장" 평균 고장 간격(시간). 사전 MTBF는 LCN 구성표(press_line_lcn.yaml)에서 계산한다.
+#       weibull_beta, weibull_beta, 예방 정비 간격·소요 시간, 수리 시간 배율
+equipment:
+  - {id: EQ-UNC, name: 언코일러, step: ST-10, aas: 01_Uncoiler_V0.9.8.aasx, true_mtbf: 1500, beta: 1.2, pm_interval: 720, pm_median: 1.5, repair_scale: 1.0}
+  - {id: EQ-LEV, name: 레벨러, step: ST-20, aas: 01_Leveller_V0.9.8.aasx, true_mtbf: 1200, beta: 1.5, pm_interval: 720, pm_median: 2.0, repair_scale: 1.0}
+  - {id: EQ-FED, name: NC 롤 피더, step: ST-30, aas: 01_NC_Roll_Feeder_V0.9.8.aasx, true_mtbf: 900, beta: 1.0, pm_interval: 720, pm_median: 1.0, repair_scale: 0.8}
+  - {id: EQ-PRS, name: 기계식 프레스, step: ST-40, aas: 01_MachinePress_V0.9.9.aasx, true_mtbf: 600, beta: 1.3, pm_interval: 500, pm_median: 3.0, repair_scale: 1.5, kamp_machine: Press-01}
+  - {id: EQ-DIE, name: 프레스 금형, step: ST-40, aas: "", true_mtbf: 400, beta: 2.5, pm_interval: 336, pm_median: 1.0, repair_scale: 0.8}
+
+# 수리 시간 요소 (로그정규: median 시간, sigma = 로그 표준편차)
+# before / after: 형식지화 전후. 형식지화는 진단·조정·행정 지연을 줄인다고 가정한다.
+repair_components:
+  detection:      {before: [0.10, 0.8], after: [0.10, 0.8]}   # 고장 발견 전 시간
+  admin_delay:    {before: [0.50, 0.7], after: [0.25, 0.5]}   # 담당자 호출·작업 지시 (MAD)
+  logistic_delay: {before: [2.00, 1.0], after: [2.00, 1.0]}   # 부품 대기 (MLD), 부품 교체가 필요한 고장만
+  diagnosis:      {before: [1.00, 0.8], after: [0.40, 0.5]}
+  access:         {before: [0.30, 0.5], after: [0.30, 0.5]}
+  replace:        {before: [0.60, 0.6], after: [0.60, 0.6]}
+  reassemble:     {before: [0.30, 0.5], after: [0.30, 0.5]}
+  adjust_test:    {before: [0.80, 0.8], after: [0.35, 0.5]}
+parts_required_probability: 0.3
+pm_sigma: 0.4

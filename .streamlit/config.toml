@@ -1,0 +1,18 @@
+# 화면 테마: DESIGN.md 색 표(밝은 테마) / docs/ui-design.md 4장
+# 강조색(primaryColor)도 회색으로 둔다. 파랑·초록·빨강을 쓰지 않는다.
+
+[theme]
+base = "light"
+primaryColor = "#454B54"             # 강조 → 보조 글자 회색
+backgroundColor = "#ECEFF2"          # 창 바탕
+secondaryBackgroundColor = "#E3E7EB" # 리본 (사이드바·카드·입력 칸)
+textColor = "#16181C"                # 글자·아이콘
+
+# 아래 항목은 Streamlit 판에 따라 지원 여부가 다르다. 설치한 판에서 확인 뒤 주석을 푼다.
+# baseRadius = "6px"
+# borderColor = "#CFD4DA"
+# showWidgetBorder = true
+# [theme.dark] 어두운 테마: 바탕 #1B1E22, 리본 #23272C, 글자 #F2F3F5, 강조 #B9BEC6
+
+[client]
+toolbarMode = "minimal"              # 절제된 화면: 개발 도구 메뉴 숨김

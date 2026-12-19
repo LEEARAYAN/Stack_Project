@@ -1,0 +1,44 @@
+# 규격 원문 (유료 저작물 포함, 공개 금지)
+resources/
+
+# 데이터 (KAMP 재배포 조건 미확인, 2026.12.19. 결정: 저장소에 넣지 않음)
+# 데이터 사전(README.md)만 남긴다.
+data/**
+!data/
+!data/processed/
+!data/processed/README.md
+
+# 참고 이미지 (다른 사람이 만든 화면)
+docs/mockups/reference/*.webp
+
+# 시안용 실측 추출값 (KAMP 프레스 부분군 평균 등)
+docs/mockups/spc/data.js
+
+# 데이터 형식 파일은 어디에 있든 넣지 않는다 (.githooks/pre-commit이 한 번 더 막는다)
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.arff
+*.parquet
+*.pkl
+*.npy
+*.npz
+*.h5
+*.aasx
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 로컬 데이터베이스
+*.sqlite
+*.db
+
+# 개인 설정
+.claude/settings.local.json

@@ -1,0 +1,125 @@
+# 프레스 라인 장비 구성표 (LCN) — 설계서 4.2절
+# 모든 값은 학습·시연용 가상값이다. 실제 설비 구성이나 NPRD 수록값이 아니다.
+# - lcn: 장비 1글자 + 조립체 2글자(AA~ZZ, I·O 제외) + 부품 2자리(00~99, 넘으면 A1~A9, B1…) (P → PAB → PAB01).
+#   I·O는 1·0과 헷갈려 쓰지 않는다. 레벨과 상위 조립(ASSY)은 LCN에서 계산한다.
+# - ref: 자료집 항목명 'Category,Subcategory,…'. NPRD-2023 Part Descriptions 목록에 있는 이름만 쓴다(2026.12.18. 대조).
+#   같은 항목이 없으면 가장 가까운 항목을 쓰고 proxy에 이유를 적는다. 금형은 대리 항목(Bracket·Cover).
+# - lam0: 기준 고장률. unit h = 백만 시간당, c = 백만 회당(SPM으로 시간당으로 바꾼다)
+# - method: 고장률 출처. NPRD·EPRD(자료집 조회) 또는 NSWC-11(계산식). 자료집 값(lam0)은 모두 가상값이다(실제 수록값 아님).
+# - data_env: 자료를 가져온 환경(기본 GF). 사용 환경(env)과 다르면 MIL-HDBK-338B 표 10.3-3 계수를 자동으로 곱한다.
+# - data_quality: 자료 품질(Commercial·Military, 기본 quality). 다르면 MIL-HDBK-338B 표 10.3-2 계수를 곱한다.
+# - proxy: 자료집에 같은 항목이 없어 유사·대리 항목을 쓴 이유. wear: 마모·소모 부품이라 짧은 MTBF를 인정하는 이유
+# - nswc: NSWC-11 계산 입력. model bearing = 7장 식 7-4(회전 속도, 하중비 LA/LS, 신뢰도, 점도비, 수분, 온도, 사용 조건, 오염도, 지름)
+# - 출처는 부품마다 하나만 쓴다. 자료집 값이면 NSWC-11 계수를 곱하지 않고, NSWC-11이면 자료집 값을 쓰지 않는다. 임의 보정 계수는 없다.
+# - duty: 장비 가동 중 부품이 동작하는 비율
+# - ram: RAM 정보를 기록하는 품목(GEIA-STD-0007-B XB의 RAM Indicator). maint: 정비 분석 대상(체계지원분석 대상 품목).
+#   적지 않으면 상위 값을 물려받는다(장비 기본값 둘 다 true). 정비 작업은 maint 품목에만 만들 수 있다.
+# - mode: 연결 FMECA 고장 모드 (있으면)
+# - desc: 조립체(레벨 2) 설명. note: 보정 계수·가동률을 1이 아닌 값으로 둔 이유 등 할당 사유 보충
+# - MTTR은 이 표에서 다루지 않는다. 정비 작업(Task Code) 단위로 따로 입력한다(2026.12.17. 결정).
+
+spm: 30            # 분당 타수. 횟수형 부품의 시간당 고장률 = lam0 × SPM × 60 / 10⁶
+quality: Commercial
+env: GF            # 사용 환경: 지상 고정(MIL-HDBK-217 환경 구분). 자료 환경이 다르면 변환
+
+equipment:
+  EQ-UNC: U
+  EQ-LEV: L
+  EQ-FED: F
+  EQ-PRS: P
+  EQ-DIE: D
+
+parts:
+  # ---------------------------------------------------------------- 언코일러
+  - {lcn: U, name: 언코일러, ref: Uncoiler, part_no: UNC-0000, qty: 1}
+  - {lcn: UAA, name: 맨드릴 조립, ref: Mandrel Assembly, part_no: UNC-1000, qty: 1, desc: 코일 안쪽을 잡아 고정하고 풀어 내는 확장식 축}
+  - {lcn: UAA01, name: 맨드릴 확장 실린더, ref: 'Actuator,Hydraulic,Linear', part_no: UNC-1010, qty: 1, lam0: 40, unit: h, mode: FM-UNC-1, method: NPRD}
+  - {lcn: UAA02, name: 맨드릴 축 베어링, ref: 'Bearing,Roller', part_no: UNC-1020, qty: 2, method: NSWC-11, nswc: {model: bearing, eq: 7-4, kind: roller, n_rpm: 60, load_ratio: 0.15, reliability_pct: 50, visc_ratio: 1.0, water_pct: 0, temp_c: 50, service: moderate, contamination: normal, dia_mm: 120}}
+  - {lcn: UAA03, name: 확장 솔레노이드 밸브, ref: 'Valve,Solenoid,Hydraulic', part_no: UNC-1030, qty: 1, lam0: 30, unit: h, mode: FM-UNC-1, method: NPRD}
+  - {lcn: UAB, name: 구동부, ref: Drive Assembly, part_no: UNC-2000, qty: 1, desc: 맨드릴을 돌려 코일을 풀어 내는 전동기·감속기}
+  - {lcn: UAB01, name: 구동 전동기, ref: 'Motor,Electric,AC: Alternating Current', part_no: UNC-2010, qty: 1, lam0: 25, unit: h, mode: FM-UNC-3, method: NPRD}
+  - {lcn: UAB02, name: 감속기, ref: Gear Box, part_no: UNC-2020, qty: 1, lam0: 40, unit: h, method: NPRD}
+  - {lcn: UAB03, name: 커플링, ref: 'Coupling,Flexible', part_no: UNC-2030, qty: 1, lam0: 10, unit: h, method: NPRD}
+  - {lcn: UAB04, name: 인버터, ref: Inverter, part_no: UNC-2040, qty: 1, lam0: 60, unit: h, mode: FM-UNC-3, method: NPRD}
+  - {lcn: UAC, name: 브레이크 조립, ref: Brake Assembly, part_no: UNC-3000, qty: 1, desc: 코일 과다 풀림을 막는 장력 제동 장치}
+  - {lcn: UAC01, name: 공압 디스크 브레이크, ref: 'Brake Assembly,Hydraulic and Pneumatic', part_no: UNC-3010, qty: 1, lam0: 80, unit: h, mode: FM-UNC-2, method: NPRD, wear: 라이닝 마모 부품. 코일 교체마다 반복 제동}
+  - {lcn: UAD, name: 제어부, ref: Control Assembly, part_no: UNC-4000, qty: 1, desc: 풀림 속도와 루프 높이를 맞추는 제어반}
+  - {lcn: UAD01, name: 근접 센서, ref: 'Switch,Proximity', part_no: UNC-4010, qty: 3, lam0: 15, unit: h, method: NPRD}
+  - {lcn: UAD02, name: 루프 센서, ref: 'Sensor,Optical', part_no: UNC-4020, qty: 1, lam0: 20, unit: h, method: NPRD, data_env: GB}
+
+  # ---------------------------------------------------------------- 레벨러
+  - {lcn: L, name: 레벨러, ref: Leveller, part_no: LEV-0000, qty: 1}
+  - {lcn: LAA, name: 교정 롤 조립, ref: Roll Assembly, part_no: LEV-1000, qty: 1, desc: 소재를 위아래로 굽혀 평탄하게 펴는 교정 롤 묶음}
+  - {lcn: LAA01, name: 교정 롤, ref: Roller, part_no: LEV-1010, qty: 9, lam0: 5, unit: h, mode: FM-LEV-2, method: NPRD}
+  - {lcn: LAA02, name: 롤 베어링, ref: 'Bearing,Roller', part_no: LEV-1020, qty: 18, mode: FM-LEV-1, method: NSWC-11, nswc: {model: bearing, eq: 7-4, kind: roller, n_rpm: 100, load_ratio: 0.15, reliability_pct: 50, visc_ratio: 1.0, water_pct: 0, temp_c: 50, service: moderate, contamination: normal, dia_mm: 80}}
+  - {lcn: LAA03, name: 백업 롤, ref: Roller, part_no: LEV-1030, qty: 4, lam0: 5, unit: h, method: NPRD}
+  - {lcn: LAB, name: 롤 간격 조정 기구, ref: Adjuster Assembly, part_no: LEV-2000, qty: 1, desc: 교정 롤 사이 간격을 정하고 고정하는 기구}
+  - {lcn: LAB01, name: 웜 조정 기구, ref: 'Gear Assembly,Worm', part_no: LEV-2010, qty: 1, lam0: 30, unit: h, mode: FM-LEV-3, method: NPRD}
+  - {lcn: LAB02, name: 조정 나사 잠금 장치, ref: 'Fasteners and Hardware,Nut,Lock', part_no: LEV-2020, qty: 2, lam0: 10, unit: h, mode: FM-LEV-3, method: NPRD}
+  - {lcn: LAC, name: 구동부, ref: Drive Assembly, part_no: LEV-3000, qty: 1, desc: 교정 롤을 돌리는 전동기·감속기}
+  - {lcn: LAC01, name: 구동 전동기, ref: 'Motor,Electric,AC: Alternating Current', part_no: LEV-3010, qty: 1, lam0: 25, unit: h, method: NPRD}
+  - {lcn: LAC02, name: 기어박스, ref: Gear Box, part_no: LEV-3020, qty: 1, lam0: 40, unit: h, method: NPRD}
+  - {lcn: LAC03, name: 유니버설 조인트, ref: 'Shaft,Universal Joint', part_no: LEV-3030, qty: 2, lam0: 15, unit: h, method: NPRD, proxy: 유니버설 조인트 단품 항목 없음. 자재 이음 축 항목}
+  - {lcn: LAD, name: 제어부, ref: Control Assembly, part_no: LEV-4000, qty: 1, desc: 교정 속도와 간격 설정을 맞추는 제어반}
+  - {lcn: LAD01, name: 인버터, ref: Inverter, part_no: LEV-4010, qty: 1, lam0: 60, unit: h, method: NPRD}
+
+  # ---------------------------------------------------------------- NC 롤 피더
+  - {lcn: F, name: NC 롤 피더, ref: Feeder, part_no: FED-0000, qty: 1}
+  - {lcn: FAA, name: 이송 롤 조립, ref: Roll Assembly, part_no: FED-1000, qty: 1, desc: 소재를 물고 정해진 길이만큼 보내는 이송 롤}
+  - {lcn: FAA01, name: 이송 롤, ref: Roller, part_no: FED-1010, qty: 2, lam0: 10, unit: h, mode: FM-FED-2, method: NPRD}
+  - {lcn: FAA02, name: 롤 베어링, ref: 'Bearing,Roller', part_no: FED-1020, qty: 4, method: NSWC-11, nswc: {model: bearing, eq: 7-4, kind: roller, n_rpm: 200, load_ratio: 0.1, reliability_pct: 50, visc_ratio: 1.0, water_pct: 0, temp_c: 45, service: light, contamination: high_clean, dia_mm: 60}}
+  - {lcn: FAA03, name: 릴리스 실린더, ref: 'Actuator,Pneumatic,Linear', part_no: FED-1030, qty: 1, lam0: 0.08, unit: c, mode: FM-FED-3, method: NPRD}
+  - {lcn: FAB, name: 서보 구동부, ref: Servo Drive Assembly, part_no: FED-2000, qty: 1, desc: 이송 롤을 정확한 각도만큼 돌리는 서보 전동기·엔코더}
+  - {lcn: FAB01, name: 서보 전동기, ref: 'Motor,Electric,Servomotor', part_no: FED-2010, qty: 1, lam0: 40, unit: h, method: NPRD}
+  - {lcn: FAB02, name: 서보 드라이브, ref: 'Amplifier,Servo', part_no: FED-2020, qty: 1, lam0: 80, unit: h, method: NPRD}
+  - {lcn: FAB03, name: 엔코더, ref: Rotary Encoder, part_no: FED-2030, qty: 1, lam0: 40, unit: h, mode: FM-FED-1, method: NPRD}
+  - {lcn: FAB04, name: 타이밍 벨트, ref: 'Belt,Positive Drive', part_no: FED-2040, qty: 1, lam0: 50, unit: h, method: NPRD}
+  - {lcn: FAC, name: 공압·제어부, ref: Control Assembly, part_no: FED-3000, qty: 1, desc: 금형 진입 순간 롤을 벌리는 공압 릴리스와 제어반}
+  - {lcn: FAC01, name: 릴리스 솔레노이드 밸브, ref: 'Valve,Solenoid', part_no: FED-3010, qty: 1, lam0: 0.1, unit: c, mode: FM-FED-3, method: NPRD, proxy: '공압 솔레노이드 밸브 세부 항목 없음. 상위 항목 Valve,Solenoid', wear: 횟수형 부품. 매 이송마다 작동해 작동 횟수로 교체 시점 관리}
+  - {lcn: FAC02, name: 피치 동기 센서, ref: 'Switch,Proximity', part_no: FED-3020, qty: 1, lam0: 20, unit: h, method: NPRD}
+
+  # ---------------------------------------------------------------- 기계식 프레스
+  - {lcn: P, name: 기계식 프레스, ref: Press, part_no: PRS-0000, qty: 1}
+  - {lcn: PAA, name: 주 구동부, ref: Drive Assembly, part_no: PRS-1000, qty: 1, desc: 전동기 동력을 벨트로 플라이휠에 모아 두는 부분}
+  - {lcn: PAA01, name: 주 전동기, ref: 'Motor,Electric,AC: Alternating Current', part_no: PRS-1010, qty: 1, lam0: 25, unit: h, method: NPRD}
+  - {lcn: PAA02, name: V 벨트, ref: 'Belt,V', part_no: PRS-1020, qty: 4, lam0: 20, unit: h, method: NPRD, data_env: GM}
+  - {lcn: PAA03, name: 플라이휠, ref: 'Flywheel,Assembly', part_no: PRS-1030, qty: 1, lam0: 2, unit: h, method: NPRD, maint: false}
+  - {lcn: PAA04, name: 플라이휠 베어링, ref: 'Bearing,Roller', part_no: PRS-1040, qty: 2, method: NSWC-11, nswc: {model: bearing, eq: 7-4, kind: roller, n_rpm: 300, load_ratio: 0.12, reliability_pct: 50, visc_ratio: 1.0, water_pct: 0, temp_c: 60, service: heavy, contamination: normal, dia_mm: 150}}
+  - {lcn: PAB, name: 클러치·브레이크 조립, ref: Brake And Clutch Assembly, part_no: PRS-2000, qty: 1, desc: 플라이휠 동력을 크랭크축에 붙이고 떼며 슬라이드를 세우는 부분}
+  - {lcn: PAB01, name: 공압 마찰 클러치·브레이크, ref: 'Clutch Assembly,Friction', part_no: PRS-2010, qty: 1, lam0: 0.15, unit: c, mode: FM-PRS-1, method: NPRD, wear: 마찰 라이닝 마모 부품. 정지 각도 측정(PAB01 ALOOAAA)으로 교체 시점 관리}
+  - {lcn: PAB02, name: 이중 안전 밸브, ref: 'Valve,Solenoid', part_no: PRS-2020, qty: 1, lam0: 0.08, unit: c, mode: FM-PRS-1, method: NPRD, proxy: '공압 솔레노이드 밸브 세부 항목 없음. 상위 항목 Valve,Solenoid', wear: 횟수형 부품. 매 타 작동해 작동 횟수로 교체 시점 관리}
+  - {lcn: PAB03, name: 로터리 조인트, ref: 'Joint,Rotary', part_no: PRS-2030, qty: 1, lam0: 15, unit: h, method: NPRD}
+  - {lcn: PAC, name: 크랭크 기구, ref: Slider Crank Mechanism, part_no: PRS-3000, qty: 1, desc: 회전 운동을 슬라이드 상하 운동으로 바꾸는 부분}
+  - {lcn: PAC01, name: 크랭크축, ref: 'Shaft,Crankshaft', part_no: PRS-3010, qty: 1, lam0: 0.5, unit: h, method: NPRD, maint: false}
+  - {lcn: PAC02, name: 크랭크 메인 베어링, ref: 'Bearing,Plain', part_no: PRS-3020, qty: 2, lam0: 10, unit: h, mode: FM-PRS-2, method: NPRD}
+  - {lcn: PAC03, name: 커넥팅 로드, ref: Connecting Rod, part_no: PRS-3030, qty: 1, method: NSWC-11, nswc: {model: fixed, eq: 18장 본문(커넥팅 로드 파단), value: 0.001}, maint: false}
+  - {lcn: PAC04, name: 커넥팅 로드 베어링, ref: 'Bearing,Plain', part_no: PRS-3040, qty: 1, lam0: 10, unit: h, mode: FM-PRS-2, method: NPRD}
+  - {lcn: PAD, name: 슬라이드 조립, ref: Slide Assembly, part_no: PRS-4000, qty: 1, desc: 금형 상형을 달고 상하로 움직이는 부분}
+  - {lcn: PAD01, name: 슬라이드 가이드(지브), ref: 'Slide,Directional Control,Linear', part_no: PRS-4010, qty: 4, lam0: 3, unit: h, method: NPRD, proxy: 프레스 지브 항목 없음. 직선 미끄럼 안내 유사 항목}
+  - {lcn: PAD02, name: 슬라이드 조정 전동기, ref: 'Motor,Electric,AC: Alternating Current', part_no: PRS-4020, qty: 1, lam0: 25, unit: h, mode: FM-PRS-5, method: NPRD}
+  - {lcn: PAD03, name: 조정 웜 기어, ref: 'Gear Assembly,Worm', part_no: PRS-4030, qty: 1, lam0: 20, unit: h, mode: FM-PRS-5, method: NPRD}
+  - {lcn: PAE, name: 윤활 장치, ref: Lubricator Assembly, part_no: PRS-5000, qty: 1, desc: 마찰부에 윤활유를 정량 공급하는 부분}
+  - {lcn: PAE01, name: 윤활 펌프, ref: 'Pump,Hydraulic,Gear', part_no: PRS-5010, qty: 1, lam0: 60, unit: h, mode: FM-PRS-3, method: NPRD, proxy: 윤활 펌프 전용 항목 없음. 기어식 펌프 유사 항목}
+  - {lcn: PAE02, name: 분배 밸브, ref: 'Valve Assembly,Distribution', part_no: PRS-5020, qty: 1, lam0: 20, unit: h, mode: FM-PRS-3, method: NPRD}
+  - {lcn: PAE03, name: 유량 스위치, ref: 'Switch,Flow', part_no: PRS-5030, qty: 1, lam0: 25, unit: h, method: NPRD}
+  - {lcn: PAF, name: 과부하 방지 장치, ref: Overload Protector, part_no: PRS-6000, qty: 1, desc: 설정 하중을 넘으면 유압을 빼 프레스를 보호하는 부분}
+  - {lcn: PAF01, name: 유압식 과부하 장치, ref: 'Protector,Overload', part_no: PRS-6010, qty: 1, lam0: 40, unit: h, mode: FM-PRS-4, method: NPRD}
+  - {lcn: PAF02, name: 압력 스위치, ref: 'Switch,Pressure', part_no: PRS-6020, qty: 1, lam0: 25, unit: h, mode: FM-PRS-4, method: NPRD}
+  - {lcn: PAG, name: 제어·안전부, ref: Control Assembly, part_no: PRS-7000, qty: 1, desc: 운전 순서와 작업자 보호를 맡는 PLC·안전 장치}
+  - {lcn: PAG01, name: PLC, ref: Programmable Logic Controller, part_no: PRS-7010, qty: 1, lam0: 40, unit: h, method: EPRD, data_env: GB}
+  - {lcn: PAG02, name: 로터리 캠 스위치, ref: 'Switch,Limit', part_no: PRS-7020, qty: 1, lam0: 30, unit: h, method: NPRD, proxy: 로터리 캠 스위치 항목 없음. 캠으로 작동하는 리밋 스위치 유사 항목}
+  - {lcn: PAG03, name: 광전자 안전 장치, ref: Light Curtain Assembly, part_no: PRS-7030, qty: 1, maint: true, desc: 슬라이드 하강 중 손이 들어오면 정지 신호를 내는 장치. 현장에서는 장치째 교체}
+  - {lcn: PAG0301, name: 송광기, ref: 'Transmitter,Optical', part_no: PRS-7031, qty: 1, lam0: 12, unit: h, method: EPRD, data_env: GB, maint: false}
+  - {lcn: PAG0302, name: 수광기, ref: 'Receiver,Optical', part_no: PRS-7032, qty: 1, lam0: 12, unit: h, method: EPRD, data_env: GB, maint: false}
+  - {lcn: PAG0303, name: 안전 제어 유닛, ref: 'Controller,Safety', part_no: PRS-7033, qty: 1, lam0: 11, unit: h, method: EPRD, data_env: GB, maint: false}
+
+  # ---------------------------------------------------------------- 프레스 금형 (대리 항목)
+  - {lcn: D, name: 프레스 금형, ref: Die Set, part_no: DIE-0000, qty: 1}
+  - {lcn: DAA, name: 상형, ref: Upper Die, part_no: DIE-1000, qty: 1, desc: 슬라이드에 달려 소재를 누르고 자르는 위쪽 금형}
+  - {lcn: DAA01, name: 펀치, ref: Bracket, part_no: DIE-1010, qty: 4, lam0: 0.12, unit: c, mode: FM-DIE-1, method: NPRD, proxy: 금형 부품 항목이 자료집에 없어 Bracket을 대리 항목으로 씀(금형 관행), wear: 날 마모 부품. 10만 타 정기 재연마(DAA01 JBFOAAA)}
+  - {lcn: DAA02, name: 스트리퍼 판, ref: Cover, part_no: DIE-1020, qty: 1, lam0: 5, unit: h, method: NPRD, proxy: 금형 판 항목이 자료집에 없어 Cover를 대리 항목으로 씀(금형 관행), maint: false}
+  - {lcn: DAA03, name: 스트리퍼 스프링, ref: 'Spring,Compression', part_no: DIE-1030, qty: 8, lam0: 0.02, unit: c, mode: FM-DIE-3, method: NPRD}
+  - {lcn: DAB, name: 하형, ref: Lower Die, part_no: DIE-2000, qty: 1, desc: 볼스터에 고정되어 제품 형상을 받치는 아래쪽 금형}
+  - {lcn: DAB01, name: 다이 블록(R부), ref: Bracket, part_no: DIE-2010, qty: 1, lam0: 0.2, unit: c, mode: FM-DIE-2, method: NPRD, proxy: 금형 부품 항목이 자료집에 없어 Bracket을 대리 항목으로 씀(금형 관행), wear: R부 마모 부품. 연마로 복구}
+  - {lcn: DAB02, name: 가이드 포스트·부시, ref: Bushing, part_no: DIE-2020, qty: 4, lam0: 5, unit: h, method: NPRD}
+  - {lcn: DAB03, name: 파일럿 핀, ref: 'Fasteners and Hardware,Pin,Guide', part_no: DIE-2030, qty: 2, lam0: 5, unit: h, method: NPRD}
