@@ -12,7 +12,7 @@
 
 ## 화면
 
-**SPC · 공정 능력** (구현, 2026.12.17.) — KAMP 프레스 실데이터 64 359타
+**SPC · 공정 능력** (구현, 2026.12.17.) — KAMP 프레스 공개 데이터 64 359타(시연 입력)
 
 ![SPC · 공정 능력](docs/mockups/spc/impl-spc.png)
 
@@ -122,12 +122,18 @@ Claude Code(Anthropic의 AI 코딩 도구)와 함께 만든다. 무엇을 왜 �
 
 ---
 
-## 데이터
+## 시험 데이터
 
-- 측정 데이터: KAMP 데이터셋 3종(프레스기, CNC 머신, Ford 엔진 진동). 출처 표기는 [data/processed/README.md](data/processed/README.md) 4장
+**이 프로젝트의 본질은 프로그램 설계다.** 데이터는 설계가 제대로 돌아가는지 확인하는 시험 입력일 뿐이다. 화면과 기록에 나오는 수치(Ppk, MTTR 등)는 계산 흐름을 보여 주는 예시이고, 실제 현장의 성과가 아니다.
+
+- 측정 데이터: KAMP 공개 데이터셋 3종(프레스기, CNC 머신, Ford 엔진 진동)을 시연 입력으로만 쓴다. 출처 표기는 [data/processed/README.md](data/processed/README.md) 4장
 - 고장·수리 기록, 장비 구성표, 정비 작업은 실데이터가 없어 가상으로 만들었다. 모든 표에 `source` 열로 구분한다.
 - **저장소에는 데이터를 넣지 않는다.** KAMP 데이터의 재배포 조건을 확인하지 않았기 때문이다. `.gitignore`와 커밋 차단 훅(`.githooks/pre-commit`)이 데이터 폴더와 데이터 형식 파일을 막는다. 데이터 사전([data/processed/README.md](data/processed/README.md))만 남긴다.
 - 규격 원문(`resources/`)은 저작권 때문에 올리지 않는다.
+
+## 의견 · 아이디어
+
+공정·RAM·SPC 관점의 아이디어나 지적은 [GitHub Issues](https://github.com/LEEARAYAN/Stack_Project/issues/new)로 보내 주면 반영을 검토한다.
 
 <details>
 <summary>직접 실행하려면</summary>

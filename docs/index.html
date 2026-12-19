@@ -28,8 +28,9 @@ h2{font-size:19px;font-weight:600;margin:0 0 14px;display:flex;align-items:basel
 h2 small,h3 small{font-size:13px;font-weight:400;color:var(--sub)}
 h3{font-size:15px;font-weight:600;margin:0 0 8px;display:flex;align-items:baseline;gap:10px}
 .sub{color:var(--sub)}
-.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
-.hero .card{padding:28px 32px}
+.hero{display:block}
+.hero .lead,.hero .q{max-width:1180px}
+.hero .card{padding:30px 36px}
 .q{font-size:18px;color:var(--sub);margin:4px 0 18px}
 .lead{margin:0 0 6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
@@ -106,8 +107,39 @@ table{table-layout:fixed}
 .role ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;font-size:13.5px}
 .role li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .role li::before{content:"· ";color:var(--mid)}
+.fb{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.fb h2{margin:0}
+.fb>div{min-width:0;flex:1}
+/* 설계 */
+.sh{margin:20px 0 10px}
+#design .head+.sh{margin-top:6px}
+.arch{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;align-items:stretch}
+.ab{background:var(--bg);border-radius:10px;padding:14px 16px;min-width:0}
+.an{display:flex;align-items:baseline;gap:10px;min-width:0}
+.an b{font-size:15.5px}.an span{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab ul{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px}
+.ab li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab li::before{content:"· ";color:var(--mid)}
+.aar{display:flex;align-items:center;justify-content:center;color:var(--mid)}
+.aar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dg{background:var(--bg);border-radius:10px;padding:12px 14px;min-width:0}
+.dg>b{font-size:14px;display:block;margin-bottom:8px}
+.ents{display:flex;flex-wrap:wrap;gap:5px}
+.ents code,.dl code,.dc code{font-family:Consolas,monospace;font-size:12px;background:var(--cell);border-radius:5px;padding:1px 7px;white-space:nowrap}
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.dl>div{display:flex;flex-direction:column;gap:3px;padding:4px 2px;min-width:0}
+.dl code{background:none;padding:0;color:var(--tx);overflow:hidden;text-overflow:ellipsis}
+.dl span{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dc{background:var(--bg);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.dc b{font-size:14.5px}
+.dc code{align-self:flex-start;font-family:inherit;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dc span{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
 @media (max-width:1560px){
+  .dm,.dl{grid-template-columns:1fr 1fr}
+  .dec{grid-template-columns:1fr 1fr}
   .pr,.tl,.docs{grid-template-columns:1fr 1fr}
   .two{grid-template-columns:1fr}
 }
@@ -117,7 +149,8 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
 }
 @media (max-width:700px){
   .rail{display:none} main{margin-left:0;padding:14px}
-  .pr,.tl,.docs,.tiles,.roles{grid-template-columns:1fr}
+  .pr,.tl,.docs,.tiles,.roles,.dm,.dl,.dec{grid-template-columns:1fr}
+  .arch{grid-template-columns:1fr}.aar{transform:rotate(90deg);height:28px}
   .stage{grid-template-columns:28px 1fr 90px}
   .stage .bar{display:none}
 }
@@ -128,11 +161,13 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
 <nav class="rail" aria-label="절 이동">
   <a href="#top" class="on" title="개요"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></a>
   <a href="#loop" title="폐루프 구성"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg></a>
-  <a href="#screens" title="화면"><svg class="i" viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M4 15l4-5 4 3 4-6 4 4"/></svg></a>
+  <a href="#design" title="설계 구조"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></a>
   <a href="#modules" title="계산 모듈"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/></svg></a>
+  <a href="#screens" title="화면"><svg class="i" viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M4 15l4-5 4 3 4-6 4 4"/></svg></a>
   <a href="#progress" title="진행 현황"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="4" rx="2"/><rect x="3.5" y="15" width="17" height="4" rx="2"/><path d="M5.5 7h9M5.5 17h5"/></svg></a>
   <a href="#process" title="개발 과정"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5v6l2-1.5 2 1.5v-6"/></svg></a>
   <div class="sp"></div>
+  <a href="#feedback" title="의견 · 아이디어"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
   <a href="https://github.com/LEEARAYAN/Stack_Project" title="GitHub 저장소"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
 </nav>
 
@@ -144,19 +179,11 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
     <div class="sub" style="font-size:13px">포트폴리오 · 개발 중 · 2026.12.19. 갱신</div>
     <h1>RAM·FMECA·P-FMEA·SPC<br>통합 폐루프 공정 관리 시스템</h1>
     <p class="q">“방산에서 익힌 RAM·PSA 업무와 SPC의 조합, 더 좋은 결과물의 가능성?”</p>
-    <p class="lead">방산 체계 지원 분석(PSA)의 RAM·FMECA와 자동차 산업 공정 품질 방법(AIAG-VDA P-FMEA·SPC)의 결합. 설계 단계 RAM 예측의 공정 데이터 기반 검증·갱신, 장비 신뢰성과 공정 품질의 단일 데이터 모델. 숙련자 암묵지의 형식지 전환에 따른 MTTR·가용도·공정 능력 변화의 수치 추적.</p>
+    <p class="lead">방산 체계 지원 분석(PSA)의 RAM·FMECA와 공정 품질 방법(AIAG-VDA P-FMEA·SPC)을 하나의 데이터 모델과 폐루프로 묶은 프로그램 설계. 설계 단계 RAM 예측 → 공정 데이터 기반 검증·갱신 → 개선 효과 추적의 구조.</p>
     <p class="lead sub">특정 산업 전용이 아닌 제조 공정 공통 구조. 산업별 차이는 설정 파일(산업 프로파일)로 교체. 시연 공정: 프레스 라인(언코일러 → 레벨러 → NC 롤 피더 → 기계식 프레스 → 금형).</p>
     <div class="tags">
       <span class="tag">AIAG-VDA FMEA·SPC</span><span class="tag">MIL-STD-1629A</span><span class="tag">MIL-HDBK-470A</span><span class="tag">MIL-HDBK-338B</span><span class="tag">IEC 60050-192</span><span class="tag">IEC 61703</span><span class="tag">ISO 22400-2</span><span class="tag">GEIA-STD-0007-B</span><span class="tag">Python · Streamlit</span>
     </div>
-  </div>
-  <div class="tiles">
-    <div class="tile"><span class="l">계산 모듈</span><span class="v">11</span><span class="s">RAM · FMECA · P-FMEA · SPC</span></div>
-    <div class="tile"><span class="l">자동 시험</span><span class="v">119</span><span class="s">계산식 · 데이터셋 · 화면</span></div>
-    <div class="tile"><span class="l">평균 복구 시간 · 형식지화 전 → 후</span><span class="v">6.69 <small>→</small> 2.78 <small>h</small></span><span class="s">가상 고장 기록 64건</span><div class="meter"><i style="width:41.6%"></i><b style="left:100%;margin-left:-2px"></b></div></div>
-    <div class="tile"><span class="l">Ppk · 기준 구간 · 프레스 가압 시간</span><span class="v">1.00 <small>/ 1.33</small></span><span class="s">KAMP 실데이터 64 359타</span><div class="meter"><i style="width:50%"></i><b style="left:66.5%"></b></div></div>
-    <div class="tile"><span class="l">장비 구성표 · 부품</span><span class="v">81 <small>행</small></span><span class="s">장비 5대 · 부품별 고장률 근거</span></div>
-    <div class="tile"><span class="l">정비 작업 · 공구 대장</span><span class="v">32 <small>· 51</small></span><span class="s">Task Code · 예비·차후 절차</span></div>
   </div>
 </section>
 
@@ -228,35 +255,26 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
   <div class="pr">
     <div class="tile"><b>FMEA는 발단, SPC는 근거</b><p>잠재 고장 탐색 FMEA · 판정·검증 SPC</p></div>
     <div class="tile"><b>규칙·통계 기반 자동화</b><p>판정·우선순위·신뢰도 갱신에 AI 미사용</p></div>
-    <div class="tile"><b>CA와 AP의 분리</b><p>CA 장비 고유 순위 · AP 사건 조치 순위</p></div>
-    <div class="tile"><b>값마다 근거</b><p>부품별 출처 하나 · 환경 계수 · 현실성 점검</p></div>
+    <div class="tile"><b>규격은 틀만 차용</b><p>방법론 차용 · 목표값·표본 크기는 설정값</p></div>
+    <div class="tile"><b>자동화는 알림까지</b><p>실행·설정값 조정은 담당자 승인</p></div>
   </div>
 </section>
 
-<!-- 화면 -->
-<section id="screens">
-  <h2>화면<small>FHD 1 920 × 1 080 · 회색 톤 · 명사형 글자 · 아이콘 이동</small></h2>
-  <div class="shots">
-    <div class="shot wide">
-      <div class="head"><h3>SPC · 공정 능력 <span class="badge">구현</span><small>KAMP 프레스 실데이터 · 관리도 · 규칙 위반 · 분포 · 불량률</small></h3>
-        <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/app/views/spc.py" title="화면 코드"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
-      <a class="img" href="mockups/spc/impl-spc.png" title="원본 크기"><img src="mockups/spc/impl-spc.png" alt="SPC · 공정 능력 화면" loading="lazy"></a>
-    </div>
-    <div class="shot">
-      <div class="head"><h3>RAM · 조립체 <span class="badge o">시안</span><small>조립체 MTBF·MTTR · 할당 사유 · 정비 작업</small></h3>
-        <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/tree/main/docs/mockups/ram" title="시안 폴더"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
-      <a class="img" href="mockups/ram/ram-B.png" title="원본 크기"><img src="mockups/ram/ram-B.png" alt="RAM 조립체 시안" loading="lazy"></a>
-    </div>
-    <div class="shot">
-      <div class="head"><h3>RAM · 신뢰도 할당 <span class="badge o">시안</span><small>출처·환경 계수 · NSWC-11 계산</small></h3>
-        <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/tree/main/docs/mockups/ram" title="시안 폴더"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
-      <a class="img" href="mockups/ram/ram-C.png" title="원본 크기"><img src="mockups/ram/ram-C.png" alt="RAM 신뢰도 할당 시안" loading="lazy"></a>
-    </div>
-  </div>
+<!-- 설계 -->
+<section id="design" class="card">
+  <div class="head"><h2>설계 구조<small>설정 → 데이터셋 → 계산 → 화면 · 하나의 데이터 모델</small></h2>
+    <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/docs/system-design.md" title="설계서"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
+  <h3 class="sh">계층</h3>
+  <div class="arch"><div class="ab"><div class="an"><b>설정</b><span>config/ · YAML</span></div><ul><li>산업 프로파일 · 공정 정의</li><li>장비 구성표(LCN)</li><li>정비 작업 · 공구 대장</li></ul></div><div class="aar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="ab"><div class="an"><b>데이터셋</b><span>scripts/build_dataset.py</span></div><ul><li>원천 + 가상 생성 입력</li><li>통합 CSV 24개</li><li>형식 검사</li></ul></div><div class="aar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="ab"><div class="an"><b>계산</b><span>core/ · 모듈 11개</span></div><ul><li>RAM · 정비도 · 베이지안</li><li>LCN · 정비 작업</li><li>FMECA · P-FMEA · SPC · 공정 능력</li></ul></div><div class="aar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="ab"><div class="an"><b>화면</b><span>app/ · Streamlit</span></div><ul><li>계산 결과 표시</li><li>회색 톤 · 아이콘 이동</li><li>화면 시험</li></ul></div></div>
+  <h3 class="sh">데이터 모델<small>엔터티 21개 · ISO 14224 장비·고장·정비 구분</small></h3>
+  <div class="dm"><div class="dg"><b>구성</b><div class="ents"><code>PROCESS</code><code>PROCESS_STEP</code><code>EQUIPMENT</code><code>PART (LCN)</code><code>CHARACTERISTIC</code></div></div><div class="dg"><b>분석</b><div class="ents"><code>FUNCTION</code><code>FAILURE_MODE</code><code>EFFECT</code><code>CAUSE</code><code>CONTROL</code><code>ACTION_ITEM</code></div></div><div class="dg"><b>정비</b><div class="ents"><code>TASK (Task Code)</code><code>SUBTASK</code><code>FAILURE_EVENT</code><code>REPAIR_EVENT</code></div></div><div class="dg"><b>감시 · 지식</b><div class="ents"><code>MEASUREMENT</code><code>SPC_SIGNAL</code><code>OCAP_STEP</code><code>RCA_RECORD</code><code>KNOWLEDGE_ITEM</code><code>SNAPSHOT</code></div></div></div>
+  <div class="dl"><div><code>PART → FAILURE_MODE → TASK</code><span>부품 고장률 → 작업 빈도 → MTTR</span></div><div><code>CAUSE → KNOWLEDGE_ITEM → CONTROL</code><span>암묵지 후보 → 지식 카드 → 형식지</span></div><div><code>SPC_SIGNAL → OCAP_STEP → RCA_RECORD</code><span>이탈 → 대응 → 근본 원인</span></div><div><code>SNAPSHOT</code><span>재계산 시점별 지표 이력 · 개선 전후 비교</span></div></div>
+  <h3 class="sh">핵심 설계 결정</h3>
+  <div class="dec"><div class="dc"><b>장비 구성표(LCN)</b><code>P → PAB → PAB01</code><span>장비 1 + 조립체 2 + 부품 2자리 · 레벨이 드러나는 번호</span></div><div class="dc"><b>사전 고장률</b><code>λ(장비) = Σ 수량 × λᵢ</code><span>부품마다 출처 하나 · 환경 계수 · 현실성 점검</span></div><div class="dc"><b>정비 작업 단위 MTTR</b><code>MTTR = Σ(TF × 작업 시간) ÷ Σ TF</code><span>LCN + Task Code · 고장 모드별 작업 빈도 가중</span></div><div class="dc"><b>베이지안 신뢰도 갱신</b><code>λ = (a + n) ÷ (b + T)</code><span>설계값 사전 + 현장 고장 · 건수 충분 시 와이블</span></div><div class="dc"><b>FMECA · P-FMEA 구분</b><code>CA 항상 · AP 발생 시만</code><span>CA 장비 고유 순위 · AP 사건 조치 순위 · 혼합 금지</span></div><div class="dc"><b>산업 프로파일</b><code>설정 교체 · 계산 공통</code><span>산업별 차이는 설정 파일 · 코드 수정 없음</span></div></div>
 </section>
 
 <!-- 모듈 -->
-<section id="modules" class="two">
+<section id="modules">
   <div class="card">
     <div class="head"><h2>계산 모듈<small>core/</small></h2>
       <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/tree/main/core" title="코드"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
@@ -275,20 +293,29 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
       <tr><td class="nw"><code>spc_analysis</code></td><td class="nw">SPC 화면 계산 묶음</td><td class="nw">—</td></tr>
       <tr><td class="nw"><code>data</code></td><td class="nw">데이터셋 읽기 · 형식 검사</td><td class="nw">ISO 14224</td></tr>
     </table>
+    <p class="sub one" style="font-size:13px;margin:14px 0 0">시험 데이터: 동작 확인용 입력 · KAMP 공개 데이터(프레스·CNC·엔진 진동) + 가상 생성(장비 구성·정비·고장 기록) · 저장소 미포함</p>
   </div>
-  <div class="card">
-    <h2>데이터<small>실데이터 우선 · 부족분만 가상</small></h2>
-    <table>
-      <colgroup><col style="width:120px"><col><col style="width:70px"></colgroup>
-      <tr><th>구분</th><th>내용</th><th>출처</th></tr>
-      <tr><td class="nw">공정 측정</td><td class="nw">프레스 64 359타 · 일별 불량</td><td class="nw">KAMP</td></tr>
-      <tr><td class="nw">범용성 시연</td><td class="nw">CNC 실험 25회 · Ford 엔진 진동</td><td class="nw">KAMP</td></tr>
-      <tr><td class="nw">장비 구성</td><td class="nw">LCN 구성표 81행 · 부품 고장률</td><td class="nw">가상</td></tr>
-      <tr><td class="nw">정비</td><td class="nw">정비 작업 32건 · 공구·물자 51종</td><td class="nw">가상</td></tr>
-      <tr><td class="nw">고장·수리</td><td class="nw">고장 64건 · 예방 정비 78건</td><td class="nw">가상</td></tr>
-      <tr><td class="nw">분석</td><td class="nw">FMECA · P-FMEA · 지식 카드 14장</td><td class="nw">가상</td></tr>
-    </table>
-    <p class="sub one" style="font-size:13px;margin:14px 0 0">저장소 데이터 미포함 · KAMP 재배포 조건 미확인 · 데이터 사전만 공개</p>
+</section>
+
+<!-- 화면 -->
+<section id="screens">
+  <h2>화면<small>FHD 1 920 × 1 080 · 회색 톤 · 명사형 글자 · 아이콘 이동</small></h2>
+  <div class="shots">
+    <div class="shot wide">
+      <div class="head"><h3>SPC · 공정 능력 <span class="badge">구현</span><small>시험 데이터(KAMP 프레스) · 관리도 · 규칙 위반 · 분포 · 불량률</small></h3>
+        <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/app/views/spc.py" title="화면 코드"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      <a class="img" href="mockups/spc/impl-spc.png" title="원본 크기"><img src="mockups/spc/impl-spc.png" alt="SPC · 공정 능력 화면" loading="lazy"></a>
+    </div>
+    <div class="shot">
+      <div class="head"><h3>RAM · 조립체 <span class="badge o">시안</span><small>조립체 MTBF·MTTR · 할당 사유 · 정비 작업</small></h3>
+        <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/tree/main/docs/mockups/ram" title="시안 폴더"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      <a class="img" href="mockups/ram/ram-B.png" title="원본 크기"><img src="mockups/ram/ram-B.png" alt="RAM 조립체 시안" loading="lazy"></a>
+    </div>
+    <div class="shot">
+      <div class="head"><h3>RAM · 신뢰도 할당 <span class="badge o">시안</span><small>출처·환경 계수 · NSWC-11 계산</small></h3>
+        <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/tree/main/docs/mockups/ram" title="시안 폴더"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      <a class="img" href="mockups/ram/ram-C.png" title="원본 크기"><img src="mockups/ram/ram-C.png" alt="RAM 신뢰도 할당 시안" loading="lazy"></a>
+    </div>
   </div>
 </section>
 
@@ -298,7 +325,7 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
     <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/docs/system-design.md#7-개발-단계" title="설계서 7장"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
   <div class="stage"><span class="n">1</span><span class="t"><b>데이터 모델 · 통합 데이터셋 · 계산 모듈</b><div>CSV 24개, 모듈 11개, 시험</div></span><div class="meter bar"><i style="width:100%"></i></div><span class="st">완료</span></div>
   <div class="stage"><span class="n">2</span><span class="t"><b>RAM · 정비도</b><div>장비 구성표, 부품 고장률 근거, 정비 작업, MTTR · 화면 시안 B·C</div></span><div class="meter bar"><i style="width:70%"></i></div><span class="st">계산 완료 · 화면 시안</span></div>
-  <div class="stage"><span class="n">3</span><span class="t"><b>SPC · 공정 능력</b><div>KAMP 실데이터 화면</div></span><div class="meter bar"><i style="width:100%"></i></div><span class="st">화면 구현</span></div>
+  <div class="stage"><span class="n">3</span><span class="t"><b>SPC · 공정 능력</b><div>관리도 · 공정 능력 화면</div></span><div class="meter bar"><i style="width:100%"></i></div><span class="st">화면 구현</span></div>
   <div class="stage"><span class="n">4</span><span class="t"><b>FMECA · P-FMEA</b><div>치명도, AP, 34열 양식</div></span><div class="meter bar"><i style="width:50%"></i></div><span class="st">계산 완료 · 화면 예정</span></div>
   <div class="stage"><span class="n">5</span><span class="t"><b>지식 관리 · OCAP · 폐루프 재계산</b><div>지식 카드 표준화 → O·D·AP·MTTR·가용도 갱신 → 지표 이력</div></span><div class="meter bar"><i style="width:0"></i></div><span class="st">예정</span></div>
   <div class="stage"><span class="n">6</span><span class="t"><b>통합 대시보드 · AAS 출력</b><div>IDTA 02013·02066 + 자체 RAMIndicators</div></span><div class="meter bar"><i style="width:0"></i></div><span class="st">예정</span></div>
@@ -323,15 +350,20 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
     <div class="doc"><div><b>대화 기록</b><span>날짜별 요청 · 결정 · 바뀐 내용</span></div><a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/tree/main/docs/chat-log" title="대화 기록"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <div class="doc"><div><b>시험 계획</b><span>항목 · 기대값 근거 · 최근 결과</span></div><a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/docs/test-plan.md" title="시험 계획"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <div class="doc"><div><b>규격 정리</b><span>규격별 요약 · 사용 조항</span></div><a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/tree/main/docs/references" title="규격 정리"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
-    <div class="doc"><div><b>데이터 전략</b><span>실데이터·가상 데이터 범위</span></div><a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/docs/data-strategy.md" title="데이터 전략"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    <div class="doc"><div><b>데이터 전략</b><span>시험 데이터 범위 · 출처</span></div><a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/docs/data-strategy.md" title="데이터 전략"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <div class="doc"><div><b>화면 기준</b><span>회색 톤 · 모양 · 크기 · 시안 순서</span></div><a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/docs/ui-design.md" title="화면 기준"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <div class="doc"><div><b>남은 결정</b><span>미정 항목 · 추천</span></div><a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/docs/open-decisions.md" title="남은 결정"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
+<section id="feedback" class="card fb">
+  <div><h2>의견 · 아이디어<small>공정 · RAM · SPC 관점의 아이디어와 지적 환영 · GitHub Issues</small></h2></div>
+  <a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/issues/new" title="의견 보내기"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
+</section>
+
 <footer>
   데이터 출처: 중소벤처기업부, Korea AI Manufacturing Platform(KAMP), 프레스기·CNC 머신·Ford 엔진 진동 AI 데이터셋, KAIST, 2020.12.14., www.kamp-ai.kr<br>
-  고장·수리 기록, 장비 구성표, 정비 작업은 가상 데이터. 규격 문서는 방법론 근거로만 인용.
+  모든 데이터는 시스템 동작 확인용 시험 데이터. KAMP 공개 데이터는 시연 입력으로만 사용, 고장·수리 기록·장비 구성표·정비 작업은 가상 생성. 규격 문서는 방법론 근거로만 인용.
 </footer>
 </main>
 
