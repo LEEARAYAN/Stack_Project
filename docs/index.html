@@ -99,6 +99,13 @@ h3 small,h2 small{min-width:0;flex:1}
 .day ul{list-style:none;padding-left:0}
 .day li::before{content:"· ";color:var(--mid)}
 table{table-layout:fixed}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.role{background:var(--bg);border-radius:10px;padding:14px 16px;min-width:0}
+.rh{display:flex;align-items:baseline;gap:10px}
+.rh b{font-size:15px}.rh span{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;font-size:13.5px}
+.role li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role li::before{content:"· ";color:var(--mid)}
 footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
 @media (max-width:1560px){
   .pr,.tl,.docs{grid-template-columns:1fr 1fr}
@@ -110,7 +117,7 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
 }
 @media (max-width:700px){
   .rail{display:none} main{margin-left:0;padding:14px}
-  .pr,.tl,.docs,.tiles{grid-template-columns:1fr}
+  .pr,.tl,.docs,.tiles,.roles{grid-template-columns:1fr}
   .stage{grid-template-columns:28px 1fr 90px}
   .stage .bar{display:none}
 }
@@ -299,12 +306,16 @@ footer{color:var(--sub);font-size:12.5px;line-height:1.7;padding:8px 4px 0}
 
 <!-- 과정 -->
 <section id="process" class="card">
-  <h2>개발 과정<small>모든 결정·문제·해결을 문서로 기록</small></h2>
+  <h2>개발 과정<small>Claude Code와 함께 개발 · 모든 결정·문제·해결 기록</small></h2>
   <div class="tl">
     <div class="day"><div class="d">2026.12.16.<small>착수</small></div><ul><li>설계서 0.1 → 0.8판</li><li>방산 전용 → 제조 공정 공통</li><li>계산 모듈 7개 · 시험 54개</li><li>SPC 시안 A~D · 화면 구현</li></ul></div>
     <div class="day"><div class="d">2026.12.17.<small>장비 구성</small></div><ul><li>장비 구성표(LCN) → 사전 MTBF</li><li>정비 작업(Task Code) → MTTR</li><li>P-FMEA 34열 양식</li><li>시험 92개</li></ul></div>
     <div class="day"><div class="d">2026.12.18.<small>근거 모델</small></div><ul><li>부품 고장률 출처 하나 원칙</li><li>NSWC-11 베어링 식 7-4</li><li>공구·정비 물자 대장</li><li>RAM 시안 B·C · 시험 119개</li></ul></div>
     <div class="day"><div class="d">2026.12.19.<small>공개</small></div><ul><li>작업 환경 이동(ARM64)</li><li>저장소 공개 · 데이터 차단</li><li>출발 질문 변경 · 소개 페이지</li></ul></div>
+  </div>
+  <div class="roles">
+    <div class="role"><div class="rh"><b>본인</b><span>무엇을 · 왜</span></div><ul><li>출발 질문 · 방법론 선택</li><li>규격 해석 · 적용 범위 판단</li><li>설계 결정 · 화면 기준</li><li>결과 검토 · 수정 지시</li></ul></div>
+    <div class="role"><div class="rh"><b>Claude Code</b><span>어떻게 · AI 코딩 도구(Anthropic)</span></div><ul><li>코드 · 시험 작성</li><li>화면 구현</li><li>문서 정리 · 기록</li><li>규격 원문 조사 · 요약</li></ul></div>
   </div>
   <div class="docs">
     <div class="doc"><div><b>설계서</b><span>목적 · 계산식 · 데이터 모델 · 규격 대응표</span></div><a class="ibtn" href="https://github.com/LEEARAYAN/Stack_Project/blob/main/docs/system-design.md" title="설계서"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></div>
