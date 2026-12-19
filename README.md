@@ -117,6 +117,7 @@ Claude Code(Anthropic의 AI 코딩 도구)와 함께 만든다. 무엇을 왜 �
 | [대화 기록](docs/chat-log/) | 날짜별 요청, 결정, 바뀐 내용 |
 | [시험 계획](docs/test-plan.md) | 시험 항목, 기대값을 정한 근거, 최근 결과 |
 | [남은 결정](docs/open-decisions.md) | 정하지 않은 일과 추천 |
+| [인수인계](docs/handoff.md) | 지금 상태 · 남은 일 (2026.12.19.) |
 | [데이터 전략](docs/data-strategy.md) | 실데이터와 가상 데이터의 범위 |
 | [규격 정리](docs/references/) | 규격별 요약과 이 프로젝트에서 쓰는 조항 |
 
